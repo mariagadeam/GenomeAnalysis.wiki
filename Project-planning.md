@@ -31,4 +31,4 @@ The code and the data generated will be kept in different places, while making s
 
 The organization of the data will follow this schema:
 
-![](https://ibb.co/WvF6CLNW)
+![](<a href="https://ibb.co/WvF6CLNW"><img src="https://i.ibb.co/VYDt6s0W/data.png" alt="data" border="0"></a>)

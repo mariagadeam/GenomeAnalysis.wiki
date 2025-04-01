@@ -20,7 +20,7 @@ Besides that, the transcriptome analysis and comparison between both conditions 
 
 
 ![Flow chart](https://github.com/user-attachments/assets/3550def1-019b-462f-ae30-d281f3fcdc62)
-
+**Figure 1.** Workflow for genomic and transcriptomic analysis. The pipeline includes: (1) de novo genome assembly, evaluation and annotation; (2) RNA-seq processing (brain heart infusion broth and human serum samples) involving quality control, read alignment, and quantification; and (3) variant analysis.
 
 
 ## Time frame
@@ -38,3 +38,4 @@ The organization of the data will follow this schema:
 
 
 ![data](https://github.com/user-attachments/assets/139d01db-d8e7-48a7-b093-e76914110f64)
+**Figure 2.** Directory structure for organizing genomic data analysis, partitioned into three subdirectories: (1) 01_Assembly (filtered Illumina reads, PacBio assembly, hybrid assembly, and evaluation); (2) 02_Annotation_and_other_analysis (genome annotation, synteny comparison, and SNP calling); and (3) 03_Differential_expression (read filtering, mapping, count generation, and gene expression analysis). Subdirectories reflect sequential computational steps for reproducibility and data management.

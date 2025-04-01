@@ -18,6 +18,10 @@ The genome will be assembled using the Pacific Biosciences reads, additionally I
 
 Besides that, the transcriptome analysis and comparison between both conditions will begin by checking the quality and processing of the RNA-Seq reads with the programs described before. Then, the paired-end reads for each condition will separately be mapped to the assembled final genome using the software BWA v0.7.17. This will allow to identify where in the genome are the coding regions, and also quantifying gene expression to be able to compare between both conditions in a differential expression analysis. Then the number of reads mapped to the different gene features are counted using HTSeq v0.9.1 software, which will then be compared between conditions in a differential expression analysis with DESeq2 v3.8. Lastly, in order to identify genetic variations in the assembled genome, the BCFtools v1.21 software will be used to find the SNPs and indels with the use of the transcriptomic reads.
 
+
+![Flow chart](https://github.com/user-attachments/assets/ad23cece-83a7-45b2-ad9f-049811f8a8d2)
+
+
 ## Time frame
 The final genome assembly and evaluation should be done within a week. Because although the evaluation of the reads and the assembly should not take much time, running the assembler programs takes several hours. After that, the functional and structural annotation along with the synteny comparison can be done in a short time and should not take more than two weeks.
 

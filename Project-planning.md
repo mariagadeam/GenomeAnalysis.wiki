@@ -30,3 +30,5 @@ The code and the data generated will be kept in different places, while making s
 
 
 The organization of the data will follow this schema:
+
+![](https://ibb.co/WvF6CLNW)

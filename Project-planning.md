@@ -32,6 +32,7 @@ The genome will be assembled using the Pacific Biosciences reads, additionally I
 Besides that, the transcriptome analysis and comparison between both conditions will begin by checking the quality and processing of the RNA-Seq reads with the programs described before. Then, the paired-end reads for each condition will separately be mapped to the assembled final genome using the software BWA v0.7.17. This will allow to identify where in the genome are the coding regions, and also quantifying gene expression to be able to compare between both conditions in a differential expression analysis. Then the number of reads mapped to the different gene features are counted using HTSeq v0.9.1 software, which will then be compared between conditions in a differential expression analysis with DESeq2 v3.8. Lastly, in order to identify genetic variations in the assembled genome, the BCFtools v1.21 software will be used to find the SNPs and indels with the use of the transcriptomic reads.
 
 ![Flow chart](https://github.com/user-attachments/assets/08e3119f-94a1-4295-bc59-afd43065fcf3)
+
 **Figure 1.** Workflow for genomic and transcriptomic analysis. The pipeline includes: (1) de novo genome assembly, evaluation and annotation; (2) RNA-seq processing (brain heart infusion broth and human serum samples) involving quality control, read alignment, and quantification; and (3) variant analysis.
 
 
@@ -43,7 +44,7 @@ Lastly, the transcriptional analysis with mapping of the reads, counting and dif
 In order to have enough time to closely analyse the data produced, all software must have been finished at least two weeks before the final deadline.
 
  | Day | Analysis | Software | Estimated running time |
-  ----- ---------- ---------- ------------------------
+ | ----- | ---------- | ---------- | ------------------------ |
  | 07/04 | Reads Quality Control (before) | FastQC | ~ 10 min |
  | 07/04 | Short reads preprocessing | Trimmomatic | ~ 50 min/file (1 core) |
  | 07/04 | Reads Quality Control (after) | FastQC | ~ 10 min |
@@ -72,4 +73,5 @@ The organization of the data will follow this schema:
 
 
 ![data](https://github.com/user-attachments/assets/139d01db-d8e7-48a7-b093-e76914110f64)
+
 **Figure 2.** Directory structure for organizing genomic data analysis, partitioned into three subdirectories: (1) 01_Assembly (filtered Illumina reads, PacBio assembly, hybrid assembly, and evaluation); (2) 02_Annotation_and_other_analysis (genome annotation, synteny comparison, and SNP calling); and (3) 03_Differential_expression (read filtering, mapping, count generation, and gene expression analysis). Subdirectories reflect sequential computational steps for reproducibility and data management.

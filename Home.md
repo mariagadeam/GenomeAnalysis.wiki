@@ -1,4 +1,4 @@
-# RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum
+# RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant _Enterococcus faecium_ during growth in human serum
 
 The bacterium _Enterococcus faecium_ is a common nosocomial pathogen, which causes bloodstream infections in hospitalized patients. However, the mechanisms by which _E. faecium_ survives and grows in blood during an infection have not yet been characterized. In this study, the genes that contribute to the survival and growth in human serum will be identified by first assembling its genome sequence and then through a transcriptome profiling.
 

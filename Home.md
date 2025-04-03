@@ -71,7 +71,5 @@ The code and the data generated will be kept in different places, while making s
 
 The organization of the data will follow this schema:
 
-
-![data](https://github.com/user-attachments/assets/139d01db-d8e7-48a7-b093-e76914110f64)
-
+![data](https://github.com/user-attachments/assets/30f96b64-fb13-429d-a874-5c5cca48e1ff )
 **Figure 2.** Directory structure for organizing genomic data analysis, partitioned into three subdirectories: (1) 01_Assembly (filtered Illumina reads, PacBio assembly, hybrid assembly, and evaluation); (2) 02_Annotation_and_other_analysis (genome annotation, synteny comparison, and SNP calling); and (3) 03_Differential_expression (read filtering, mapping, count generation, and gene expression analysis). Subdirectories reflect sequential computational steps for reproducibility and data management.

@@ -42,25 +42,25 @@ Both genome assemblies and evaluation should be done within a week. Because alth
 Lastly, the transcriptional analysis with mapping of the reads, counting and differential expression analysis can take up a lot of time, as only HTSeq is estimated to last between 2 to 7 hours. Because of this, this last part should be done in around two weeks.
 In order to have enough time to closely analyse the data produced, all software must have been finished at least two weeks before the final deadline.
 
-| Day | Analysis | Software | Estimated running time |
- ----- ---------- ---------- ------------------------
-| 07/04 | Reads Quality Control (before) | FastQC | ~ 10 min |
-| 07/04 | Short reads preprocessing | Trimmomatic | ~ 50 min/file (1 core) |
-| 07/04 | Reads Quality Control (after) | FastQC | ~ 10 min |
-| 07/04 | PacBio reads assembly | Canu | ~ 4.5 h (1 core) |
-| 07/04 | PacBio assembly evaluation | Quast | < 15 min (1 core) |
-| 07/04 | Illumina & Nanopore reads assembly | Spades | ~ 2 h (1 core) |
-| 07/04 | Hybrid assembly evaluation | Quast | < 15 min (1 core) |
-| 25/04 | Annotation | Prokka | < 5 min (1 core) |
-| 25/04 | Sinteny comparison | MUMmerplot | < 5 min (1 core) |
-| 02/05 | RNA-seq Reads Quality Control (before) | FastQC | ~ 10 min |
-| 02/05 | Short reads preprocessing | Trimmomatic | ~ 50 min/file (1 core) |
-| 02/05 | RNA-seq Reads Quality Control (after) | FastQC | ~ 10 min |
-| 02/05 | SNP calling | BCFtools | ~ 90 min (1 core) |
-| 09/05 | Mapping RNA-seq reads to genome | BWA | ~ 30 min (1 core) |
-| 14/05 | Read counting | HTSeq | ~ 2-7 h (1 core) |
-| 20/05 | Differential expression | Deseq2 | few minutes |
-| 23/05 | Analyse results | — | — |
+ | Day | Analysis | Software | Estimated running time |
+  ----- ---------- ---------- ------------------------
+ | 07/04 | Reads Quality Control (before) | FastQC | ~ 10 min |
+ | 07/04 | Short reads preprocessing | Trimmomatic | ~ 50 min/file (1 core) |
+ | 07/04 | Reads Quality Control (after) | FastQC | ~ 10 min |
+ | 07/04 | PacBio reads assembly | Canu | ~ 4.5 h (1 core) |
+ | 07/04 | PacBio assembly evaluation | Quast | < 15 min (1 core) |
+ | 07/04 | Illumina & Nanopore reads assembly | Spades | ~ 2 h (1 core) |
+ | 07/04 | Hybrid assembly evaluation | Quast | < 15 min (1 core) |
+ | 25/04 | Annotation | Prokka | < 5 min (1 core) |
+ | 25/04 | Sinteny comparison | MUMmerplot | < 5 min (1 core) |
+ | 02/05 | RNA-seq Reads Quality Control (before) | FastQC | ~ 10 min |
+ | 02/05 | Short reads preprocessing | Trimmomatic | ~ 50 min/file (1 core) |
+ | 02/05 | RNA-seq Reads Quality Control (after) | FastQC | ~ 10 min |
+ | 02/05 | SNP calling | BCFtools | ~ 90 min (1 core) |
+ | 09/05 | Mapping RNA-seq reads to genome | BWA | ~ 30 min (1 core) |
+ | 14/05 | Read counting | HTSeq | ~ 2-7 h (1 core) |
+ | 20/05 | Differential expression | Deseq2 | few minutes |
+ | 23/05 | Analyse results | — | — |
 
 
 

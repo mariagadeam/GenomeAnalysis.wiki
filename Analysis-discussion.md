@@ -6,6 +6,7 @@ As the first step, the quality of raw short reads obatined from Illumina will be
 <img src="https://github.com/user-attachments/assets/af0a8e95-7207-49a7-9814-ce167a958c11" alt="base statistics" width="400"/>
 <img src="https://github.com/user-attachments/assets/9b51bc9a-5fea-49df-9fd6-4bdba2106042" alt="per_base_sequence quality" width="400"/>
 <img src="https://github.com/user-attachments/assets/a7d5ff7e-f693-46d6-9768-886500038d26" alt="adapter_content" width="400"/>
+
 **Figure 1.** Quality check results, common for all analysed reads: (1) Base statistics; (2) Per base sequence quality; (3) Adapter content
 
 ## PacBio and hybrid assembly

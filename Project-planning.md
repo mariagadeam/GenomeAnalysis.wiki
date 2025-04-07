@@ -73,3 +73,7 @@ The organization of the data will follow this schema:
 
 ![data](https://github.com/user-attachments/assets/30f96b64-fb13-429d-a874-5c5cca48e1ff )
 **Figure 2.** Directory structure for organizing genomic data analysis, partitioned into three subdirectories: (1) 01_Assembly (filtered Illumina reads, PacBio assembly, hybrid assembly, and evaluation); (2) 02_Annotation_and_other_analysis (genome annotation, synteny comparison, and SNP calling); and (3) 03_Differential_expression (read filtering, mapping, count generation, and gene expression analysis). Subdirectories reflect sequential computational steps for reproducibility and data management.
+
+## References
+
+Zhang, X., de Maat, V., Guzmán Prieto, A. M., Prajsnar, T. K., Bayjanov, J. R., de Been, M., Rogers, M. R. C., Bonten, M. J. M., Mesnage, S., Willems, R. J. L., & van Schaik, W. (2017). RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum. BMC genomics, 18(1), 893. https://doi.org/10.1186/s12864-017-4299-9

@@ -15,8 +15,10 @@ As discussed before, raw Illumina reads were already pre-processed and clean, so
 
 ### Assembly evaluation
 
-Both genome assemblies were evaluated using the software QUAST, which measures assembly statistics such as N50, total length, and number of contigs. The long-read assembly with Canu produced 9 total contigs, which is similar to the number of final contigs found in the reference article (Zhang et al., 2017) ( 6 from plasmids plus 1 corresponding to the chromosomal sequence), compared to the 79 contigs produced in the hybrid assembly. This high number of contigs obtained can be associated with the inability of the assembler to close some gaps between the contigs and therefore not assembling them together, producing a fragmented assembly. Especially, the chromosomal sequence has been extremely fragmented in the hybrid assembly, as the longest contig is 550,349 long, which is visibly shorter than the actual lenght of the chromosome with 2,765,010 NT. However, the PacBio assembly resulted in a lenght of 2,763,567, meaning that the chromosome has been almost completely produced.
-Therefore, the Canu assembly is the one that gives the overall best results and will be used for downstream analyses like SNP calling and functional studies.
+Both genome assemblies were evaluated using the software QUAST, a tool that measures assembly statistics such as N50, total length, and number of contigs. The long-read assembly generated with Canu resulted in a total of nine contigs, which is similarly close to that reported in the reference study by Zhang et al. (2017), which identified seven contigs (six plasmids and one chromosomal sequence). In contrast, the hybrid assembly produced 79 contigs which can be associated with an inability of the assembler for closing gaps between contigs and therefore, producing a fragmented genome.
+Notably, the chromosomal sequence within the hybrid assembly appears highly fragmented, with the longest contig measuring only 550,349 nucleotides, which issignificantly shorter than the full chromosomal length of 2,765,010 nucleotides. However, the PacBio assembly resulted in a total length of 2,763,567 nucleotides, suggesting that the chromosome was nearly completely reconstructed. Therefore, the Canu assembly demonstrates the overall best results in contiguity and completeness, and will be used for downstream analyses like SNP calling and functional studies.
+
+
 
 |  | Reference | PacBio Assembly | Hybrid Assembly |
 |--|-----------|-----------------|-----------------|

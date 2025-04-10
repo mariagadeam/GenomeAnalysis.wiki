@@ -15,9 +15,11 @@ As discussed before, raw Illumina reads were already pre-processed and clean, so
 
 ### Assembly evaluation
 
-Both genome assemblies were evaluated using the software QUAST, which measures assembly statistics such as N50, total length, and number of contigs. The long-read assembly with Canu produced a highly contiguous 2.76 Mbp chromosome in a single contig (N50 = 2.76 Mbp) that is highly similar to the complete genome of the _E.faecium_ reference strain (Zhang et al., 2017). However, this assembly failed to recover the entire plasmid content, as the number of produced contigs was 9, when there are 7 replicons (1 chromosome + 6 plasmids) in the reference genome. This could possibly omit significant features like the antibiotic resistance genes like vanA or dfrG found in plasmids.
-In comparison, SPAdes hybrid assembly generated a more fragmented genome (27 contigs, N50 = 279 kbp), but with more potential for the recovery of plasmid sequences due to the complementary information of long and short reads. Nevertheless, many plasmids remained unresolved which reveals the short-read-based plasmid assembly limitations.
+Both genome assemblies were evaluated using the software QUAST, which measures assembly statistics such as N50, total length, and number of contigs. The long-read assembly with Canu produced 9 total contigs, which is similar to the number of final contigs found in the reference article (Zhang et al., 2017) ( 6 from plasmids plus 1 corresponding to the chromosomal sequence), compared to the 79 contigs produced in the hybrid assembly. This high number of contigs obtained can be associated with the inability of the assembler to close some gaps between the contigs and therefore not assembling them together, producing a fragmented assembly. Especially, the chromosomal sequence has been extremely fragmented in the hybrid assembly, as the longest contig is 550,349 long, which is visibly shorter than the actual lenght of the chromosome with 2,765,010 NT. However, the PacBio assembly resulted in a lenght of 2,763,567, meaning that the chromosome has been almost completely produced.
 Therefore, the Canu assembly is the one that gives the overall best results and will be used for downstream analyses like SNP calling and functional studies.
 
-
+|  | Reference | PacBio Assembly | Hybrid Assembly |
+|--|-----------|-----------------|-----------------|
+| Number of contigs | 7 (6 plasmids + 1 chromosome) | 9 | 79 |
+| Largest contig | 2,765,010 (chromosome sequence) | 2,763,567 | 550,349 |
 

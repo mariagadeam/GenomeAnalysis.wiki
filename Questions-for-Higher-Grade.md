@@ -148,18 +148,36 @@ The SAM file format is text based and therefore easily read by humans. These fil
 
 ## Genome and Metagenome Assembly
 8. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?
+
+K-mers are short sequences or substrings of length k and they are used to assemble DNA sequences. Small k-mers can be more sensitive and are useful for low-coverage regions, but can create mistakes in repeated sequences; while larger k-mers can resolve that repeat content  but miss the low-coverage regions as they require a high coverage.
+
 9. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
+
+The read correction step helps in identifying and correcting the errors in the reads before assembling them together, which improves the quality of the input data and therefore also the accuracy of the result.
+
 
 ## Annotation
 10. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
+
+
+
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
 
 ## Homology search
 14. What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches?
 
+
+
 ## Mapping
 15. What can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
+
+The mRNA reads might not be mapped properly because of various possibilities such as sequencing errors or incomplete annotation. However, this will be even more common in eukaryotes due to the presence of introns and alternative splicing.
+
+
 16. Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?
+
+Some of the reads may actually derive from non coding regions of the sequence, like UTRs, non-coding RNAs or intergenic regions.
+
 
 ## Expression analyses
 17. What effect and implications does the p-value selection have on the expression results?

@@ -25,3 +25,13 @@ Notably, the chromosomal sequence within the hybrid assembly appears highly frag
 | Number of contigs | 7 (6 plasmids + 1 chromosome) | 9 | 79 |
 | Largest contig | 2,765,010 (chromosome sequence) | 2,763,567 | 550,349 |
 
+
+## Annotation
+
+![annotation_artemis](https://github.com/user-attachments/assets/58402b23-1386-4488-a61e-89de8f41caf7)
+
+**Figure 2.**
+
+![mummer](https://github.com/user-attachments/assets/0e34beb5-7040-4af7-a02e-3261c6d61808)
+
+**Figure 3.**

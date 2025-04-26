@@ -30,8 +30,13 @@ Notably, the chromosomal sequence within the hybrid assembly appears highly frag
 
 ![annotation_artemis](https://github.com/user-attachments/assets/58402b23-1386-4488-a61e-89de8f41caf7)
 
-**Figure 2.**
+**Figure 2.** Artemis view of the Prokka‐annotated Canu assembly of _Enterococcus faecium_ E745.
+
+The Canu assembly (9 contigs, 3.14 Mbp total) was annotated using Prokka v1.45-5b58020 and visualized in Artemis, allowing visual inspection of predicted features and sequence context. Prokka identified 3118 coding sequences (CDS), 18 rRNAs, 70 tRNAs, and a single tmRNA across the nine contigs. In Artemis, these CDS annotations appear along the genome with interspersed rRNA operons, numerous tRNA loci, and the lone tmRNA gene required for trans‐translation, reflecting the typical gene density for an _E. faecium_. The distribution and number of RNAs are consistent with those observed in *E. faecium* genomes, confirming that our assembly captures both the protein‐coding regions and essential noncoding RNA elements with high accuracy and structural integrity.
 
 ![mummer](https://github.com/user-attachments/assets/0e34beb5-7040-4af7-a02e-3261c6d61808)
 
-**Figure 3.**
+**Figure 3.** Whole‐genome alignment of _E. faecium_ strain E745 (Canu-assembled PacBio contigs) againstthe strain SRR24 (GCF_009734005.1), visualized by MUMmerplot. Forward matches are shown in blue and inverted matches in red. 
+
+The synteny between our PacBio‐derived long‐read assembly of _E. faecium_ and the published genome of strain SRR24 (NCBI accession) was analysed using MUMmerplot v4.0.0rc1. The resulting plot displays two diagonal blue lines and two diagonal red lines. The direct alignments with the same orientation between both genomes are represented through the forward diagonal blue lines, and correspond to highly conserved regions between both strains. The fact that the line is broken and dispersed instead of a single continuous diagonal line probably accounts for the fact that the contigs produced during the assembly were not circularized and instead the genome shows as multiple linear pieces.
+However, an inverted red line can also be seen, which would indicate inversions between the sequences because of biological differences between both strains or could also be caused by an incomplete or incorrect assembly. Meanwhile, the scattered red and blue dots  throughout the whole plot suggest small variations, such as insertions or deletions, between strains or a fragmented assembly.

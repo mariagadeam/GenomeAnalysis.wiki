@@ -45,3 +45,9 @@ However, an inverted red line can also be seen, which would indicate inversions 
 ### RNA reads quality check and pre-processing
 
 The methodology and softwares used for the quality check and processing of the reads, for both the brain heart infusion broth and the serum samples, is identical to the one used for the genomic reads. Trimmomatic was used to trim Illumina sequencing adapters and deleting low quality and short reads, while FastQC was used to analyse the quality of those reads before and after the filtering. 
+
+![RNA_processing_stats](https://github.com/user-attachments/assets/09ac76f7-9e95-4947-843e-8956dfb6a68e)
+
+The per-base sequence quality looks very similar in both cases, with high Phred scores (mostly above 30), which suggests that the reads were already of good quality and suitable for further analysis. The adapter content is also extremely low in both versions, meaning there was little to no adapter contamination, or that it had already been removed beforehand. One small difference is the total number of reads, which dropped slightly from about 13,078,563 to 13,062,299 after trimming. This small decrease likely comes from Trimmomatic removing a few low-quality or too-short reads, which is normal in this kind of quality control step. Overall, this suggests the reads had already been processed or were high quality to begin with, so trimming didn’t make a big difference.
+
+Across the quality reports of different reads both from serum and brain heart infusionbroth, there is little difference between the pre- and post-trimming quality metrics, including per-base sequence quality and adapter content. While there is a small decrease in the total number of sequences, likely due to the removal of a few low-quality or short reads, the overall consistency in quality profiles indicates that additional trimming may not be necessary for these datasets, as they likely were already preprocessed.

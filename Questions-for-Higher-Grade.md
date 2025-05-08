@@ -29,8 +29,7 @@ Some steps during genome assembly that can generate logs and give information ab
 
 7. How many contigs do you expect? How many do you obtain?
 
-????????????????????????????????????????????????????????????????????????????????
-The expected number of contigs is one per chromosome. However in practice, due to repetitive regions and gaps combined with the genome complexity and assembly algorithm the number of obtained contigs can be higher in practice.
+The article used as a reference for this study obtained a total of seven contigs: one complete chromosomal contig and six complete plasmid contigs. Meanwhile, the expected number of contigs is seven, in practice due to possible unclosed gaps and the assembly algorithm the number of obtained contigs is 9 and the largest one matches the lenght of the chromosomal genome. Therefore, one obtained contig corresponds to the chromome and the other 8 correspond to the different plasmids.
 
 8. What are “contigs”, “unitigs” and “scaffolds”?
 
@@ -57,11 +56,11 @@ Number of contigs, that shows the degree of fragmentation in the genome, as a hi
 
 13. How does your assembly compare with the reference assembly? What could have caused the differences?
 
-???????????????????????????????????????????????????????????????????????????????????????????????????????????????
+The long-read assembly generated with Canu resulted in a total of nine contigs, which is similarly close to that reported in the reference study by Zhang et al. (2017), which identified seven contigs (six plasmids and one chromosomal sequence). This PacBio assembly also resulted in a total length of 2,763,567 nucleotides, suggesting that the chromosome was nearly completely reconstructed, as it is extremly close to the 2,765,010 nucleotide long chromosomal contig obtained in the reference study. However, the difference between the number of plasmid contigs could be explained by possible unclosed gaps by assembly algorithm used, as it is different from the algorithms used in the reference article.
 
 14. Do you think your assembly is better/worse than the public one?
 
-???????????????????????????????????????????????????????????????????????????????????????????????????????????????
+Based on the QUAST results and comparative analysis, the obtained PacBio assembly is quite close in quality to the public reference genome, but not necessarily better. As previously explained, the reference assembly consists of seven contigs representing a fully resolved chromosome and six plasmids, which reflects a complete genome. In comparison, the Canu assembly resulted in nine contigs, suggesting that while the chromosomal sequence is nearly complete—with a contig length of 2,763,567 nt very close to the expected 2,765,010 nt—it may still be missing or fragmenting one or more plasmids. This indicates that my assembly is slightly more fragmented than the reference, but still highly contiguous and suitable for most downstream analyses. In contrast, the hybrid assembly with 79 contigs is clearly much more fragmented and less accurate for full-genome resolution. So overall, my PacBio assembly performs well and comes close to the reference standard, though it doesn’t quite reach the same level of completeness.
 
 ## Annotation
 18. What is the difference between structural and functional annotation?

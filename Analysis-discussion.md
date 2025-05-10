@@ -41,13 +41,21 @@ The Canu assembly (9 contigs, 3.14 Mbp total) was annotated using Prokka v1.45-5
 The synteny between our PacBio‐derived long‐read assembly of _E. faecium_ and the published genome of strain SRR24 (NCBI accession) was analysed using MUMmerplot v4.0.0rc1. The resulting plot displays two diagonal blue lines and two diagonal red lines. The direct alignments with the same orientation between both genomes are represented through the forward diagonal blue lines, and correspond to highly conserved regions between both strains. The fact that the line is broken and dispersed instead of a single continuous diagonal line probably accounts for the fact that the contigs produced during the assembly were not circularized and instead the genome shows as multiple linear pieces.
 However, an inverted red line can also be seen, which would indicate inversions between the sequences because of biological differences between both strains or could also be caused by an incomplete or incorrect assembly. Meanwhile, the scattered red and blue dots  throughout the whole plot suggest small variations, such as insertions or deletions, between strains or a fragmented assembly.
 
+### Variant calling
+
+| Total variants | 263 |
+| -------------- | --- |
+| SNPs | 37 |
+| Indels | 226 |
+
 ## Transcriptome analysis
 ### RNA reads quality check and pre-processing
 
 The methodology and softwares used for the quality check and processing of the reads, for both the brain heart infusion broth and the serum samples, is identical to the one used for the genomic reads. Trimmomatic was used to trim Illumina sequencing adapters and deleting low quality and short reads, while FastQC was used to analyse the quality of those reads before and after the filtering. 
 
 ![RNA_processing_stats](https://github.com/user-attachments/assets/09ac76f7-9e95-4947-843e-8956dfb6a68e)
-** Figure 4.** Quality check results
+
+**Figure 4.** Quality check results
 
 Across the quality reports of different reads both from serum and brain heart infusionbroth, there is little difference between the pre- and post-trimming quality metrics, including per-base sequence quality and adapter content. While there is a small decrease in the total number of sequences, likely due to the removal of a few low-quality or short reads, the overall consistency in quality profiles indicates that additional trimming may not be necessary for these datasets, as they likely were already preprocessed.
 

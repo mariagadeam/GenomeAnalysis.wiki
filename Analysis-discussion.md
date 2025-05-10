@@ -19,7 +19,7 @@ Both genome assemblies were evaluated using the software QUAST, a tool that meas
 Notably, the chromosomal sequence within the hybrid assembly appears highly fragmented, with the longest contig measuring only 550,349 nucleotides, which issignificantly shorter than the full chromosomal length of 2,765,010 nucleotides. However, the PacBio assembly resulted in a total length of 2,763,567 nucleotides, suggesting that the chromosome was nearly completely reconstructed. Therefore, the Canu assembly demonstrates the overall best results in contiguity and completeness, and will be used for downstream analyses like SNP calling and functional studies.
 
 
-
+**Table 1.** Statistics about reference assembly and obatined assemblies
 |  | Reference | PacBio Assembly | Hybrid Assembly |
 |--|-----------|-----------------|-----------------|
 | Number of contigs | 7 (6 plasmids + 1 chromosome) | 9 | 79 |
@@ -47,5 +47,26 @@ However, an inverted red line can also be seen, which would indicate inversions 
 The methodology and softwares used for the quality check and processing of the reads, for both the brain heart infusion broth and the serum samples, is identical to the one used for the genomic reads. Trimmomatic was used to trim Illumina sequencing adapters and deleting low quality and short reads, while FastQC was used to analyse the quality of those reads before and after the filtering. 
 
 ![RNA_processing_stats](https://github.com/user-attachments/assets/09ac76f7-9e95-4947-843e-8956dfb6a68e)
+** Figure 4.** Quality check results
 
 Across the quality reports of different reads both from serum and brain heart infusionbroth, there is little difference between the pre- and post-trimming quality metrics, including per-base sequence quality and adapter content. While there is a small decrease in the total number of sequences, likely due to the removal of a few low-quality or short reads, the overall consistency in quality profiles indicates that additional trimming may not be necessary for these datasets, as they likely were already preprocessed.
+
+### Differential Expression Analysis
+
+To infer about how _E. faecium_ expresses different transcripts between a rich medium (BHI) to human serum, a differential expression analysis was performed using DESeq2. RNA-seq reads from both these mediums were mapped against the indexed annotated reference genome using the BWA software, which then were sorted and indexed using SAMtools. Raw gene‐level counts were obtained with HTSeq‐count against the Prokka‐annotated Canu assembly, which tabulated the number of sequencing reads mapping to each annotated feature. The resulting matrices were imported into a DESeq2 object with experimental condition (“BH” vs. “Serum”) as the design factor, and were normalized for differences in library size, estimate dispersion, for finally testing to identify genes with statistically significant changes in expression between conditions.  The end result is a list of genes ranked by their fold‐change and adjusted p‐value, representing the transcriptional response of _E. faecium_ to growth in human serum; which was visualized using a volcano plot (Figure 5).
+
+![Diff_expression](https://github.com/user-attachments/assets/5611bfa6-12b8-4a6b-8d35-45b8812229f3)
+**Figure 5.** Volcano plot 
+
+The identified upregulated genes in serum, which show a large magnitude changes (|Log₂FC| ≥ 1) and strong statistical support (adjusted p-value < 0.05), match with those mentioned in the reference article, and which are involved in nucleotide biosynthesis and carbohydrate uptake like purS, purQ, purC, purL, purF and purM. Therefore, we can assume that these genes upregulated in serum are metabolic pathways essential for bloodstream survival and potential targets for anti-infective development.
+
+**Table 2.** Genes differentialy expressed
+
+| ID | Gene Name | log2FoldChange | lfcSE | stat | pvalue | padj |
+| --- | -------- | -------------- | ----- | ---- | ------ | ---- |
+| PACBIO_00588 | purS | 3588.63 | -9.39486 | 0.255370 | -36.7892 |2.75093e-296 | 4.77993e-295 |
+| PACBIO_00587 | purQ | 15399.58 | -9.14062 | 0.502147 | -18.2031 | 4.87933e-74 | 2.45272e-73 |
+| PACBIO_00589 | purC | 18405.36 | -9.01151 | 0.389743 | -23.1216 | 2.80499e-118 | 1.97929e-117 |
+| PACBIO_00586 | purL | 54683.63 | -8.91346 | 0.442432 | -20.1465 | 2.88865e-90 | 1.63527e-89 |
+| PACBIO_00585 | purF | 24681.93 | -8.77739 | 0.330169 | -26.5846 | 1.02365e-155 | 8.81692e-155 |
+| PACBIO_00584 | purM | 22610.64 | -8.40928 | 0.244810 | -34.3503 | 1.39434e-258 | 2.06472e-257 |

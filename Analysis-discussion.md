@@ -63,6 +63,10 @@ Across the quality reports of different reads both from serum and brain heart in
 
 To infer about how _E. faecium_ expresses different transcripts between a rich medium (BHI) to human serum, a differential expression analysis was performed using DESeq2. In order to achieve this, RNA-seq reads from both these mediums were mapped against the indexed annotated reference genome using the BWA software, which then were sorted and indexed using SAMtools. Raw gene‐level counts were obtained with HTSeq‐count against the Prokka‐annotated Canu assembly, which tabulated the number of sequencing reads mapping to each annotated feature. 
 
+Mapping statistics for the three serum RNA-Seq replicates showed high alignment rates, with 98.25–98.35% of total reads successfully mapping back to the assembled E. faecium genome. Additionally, over 96% of reads were properly paired, indicating high-quality library preparation and a well-assembled reference genome. The low number of singleton and discordant mappings further supports the assembly's structural accuracy. Minimal variation between replicates suggests consistent sequencing quality and reproducibility, providing a solid foundation for downstream differential expression analysis and genome-wide interpretation of transcriptional responses in serum.
+
+The BH samples exhibited highly consistent and elevated mapping rates, with 98.59–98.65% of reads aligning back to the assembled E. faecium genome, and over 96.7% properly paired in all replicates. These values are marginally higher than those observed for the Serum condition, which ranged from 98.25% to 98.35% mapped and 96.07–96.39% properly paired. While both conditions reflect a high degree of read recovery and minimal technical noise, the slight increase in BH mapping may reflect differences in transcriptional activity, complexity, or rRNA content between rich medium and serum-grown cells. Additionally, the reduced variance across the BH samples suggests that growth in rich medium results in more stable and uniform expression profiles, whereas serum exposure may introduce more transcriptional diversity or stress-related responses that slightly affect mapping behavior. Nonetheless, both conditions yield high-quality data, reinforcing the robustness of the genome assembly and read alignment strategy.
+
 **Table 2.** Smth
 
 | Sample | Condition | Total reads | Mapped reads | Percentage mapped |
@@ -74,10 +78,19 @@ To infer about how _E. faecium_ expresses different transcripts between a rich m
 | ERR1797973 | BH | 27,418,670 | 27,048,916 | 98.65% |
 | ERR1797974 | BH | 24,849,674 | 24,510,716 | 98.64% |
 
+The coverage results across all BH and Serum samples show consistently high genome coverage, especially for the main chromosomal contig (tig00000001), which maintains ~96–97% coverage and average depths ranging from ~708x to ~938x. Most plasmid-like contigs (e.g., tig00000002, tig00000005) also show strong and consistent coverage across replicates, with high mean depths and >95% base coverage. However, smaller contigs such as tig00000004, tig00000006, and tig00000009 show lower coverage, both in percentage and depth, and tend to fluctuate more between samples.
 
-Mapping statistics for the three serum RNA-Seq replicates showed high alignment rates, with 98.25–98.35% of total reads successfully mapping back to the assembled E. faecium genome. Additionally, over 96% of reads were properly paired, indicating high-quality library preparation and a well-assembled reference genome. The low number of singleton and discordant mappings further supports the assembly's structural accuracy. Minimal variation between replicates suggests consistent sequencing quality and reproducibility, providing a solid foundation for downstream differential expression analysis and genome-wide interpretation of transcriptional responses in serum.
+**Table 3.** 
 
-The BH samples exhibited highly consistent and elevated mapping rates, with 98.59–98.65% of reads aligning back to the assembled E. faecium genome, and over 96.7% properly paired in all replicates. These values are marginally higher than those observed for the Serum condition, which ranged from 98.25% to 98.35% mapped and 96.07–96.39% properly paired. While both conditions reflect a high degree of read recovery and minimal technical noise, the slight increase in BH mapping may reflect differences in transcriptional activity, complexity, or rRNA content between rich medium and serum-grown cells. Additionally, the reduced variance across the BH samples suggests that growth in rich medium results in more stable and uniform expression profiles, whereas serum exposure may introduce more transcriptional diversity or stress-related responses that slightly affect mapping behavior. Nonetheless, both conditions yield high-quality data, reinforcing the robustness of the genome assembly and read alignment strategy.
+| Sample        | Mapped Reads  | Chr Coverage (%) | Chr Mean Depth | Plasmid5 Coverage (%) | Plasmid5 Mean Depth |
+|---------------|----------------|------------------|----------------|------------------------|----------------------|
+| ERR1797969    | 25,715,169     | 95.91            | 708.5          | 98.09                 | 1118.1               |
+| ERR1797970    | 28,938,864     | 96.73            | 808.2          | 98.87                 | 1389.5               |
+| ERR1797971    | 27,633,008     | 96.35            | 757.6          | 98.42                 | 1250.1               |
+| ERR1797972    | 27,149,180     | 97.29            | 936.1          | 98.76                 | 350.2                |
+| ERR1797973    | 27,048,916     | 97.34            | 938.0          | 98.96                 | 339.9                |
+| ERR1797974    | 24,510,716     | 97.21            | 847.7          | 98.82                 | 301.9                |
+
 
 ### Differential Expression Analysis
 

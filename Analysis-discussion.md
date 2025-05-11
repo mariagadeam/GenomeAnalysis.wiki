@@ -59,9 +59,29 @@ The methodology and softwares used for the quality check and processing of the r
 
 Across the quality reports of different reads both from serum and brain heart infusionbroth, there is little difference between the pre- and post-trimming quality metrics, including per-base sequence quality and adapter content. While there is a small decrease in the total number of sequences, likely due to the removal of a few low-quality or short reads, the overall consistency in quality profiles indicates that additional trimming may not be necessary for these datasets, as they likely were already preprocessed.
 
+### Mapping, sorting and indexing of reads
+
+To infer about how _E. faecium_ expresses different transcripts between a rich medium (BHI) to human serum, a differential expression analysis was performed using DESeq2. In order to achieve this, RNA-seq reads from both these mediums were mapped against the indexed annotated reference genome using the BWA software, which then were sorted and indexed using SAMtools. Raw gene‐level counts were obtained with HTSeq‐count against the Prokka‐annotated Canu assembly, which tabulated the number of sequencing reads mapping to each annotated feature. 
+
+**Table 2.** Smth
+
+| Sample | Condition | Total reads | Mapped reads | Percentage mapped |
+| ------ | --------- | ----------- | ------------ | ----------------- |
+| ERR1797969 | Serum | 26,141,126 | 25,715,169 | 98.25% |
+| ERR1797970 | Serum | 29,422,980 | 28,938,864 | 98.35% |
+| ERR1797971 | Serum | 28,111,999 | 27,633,008 | 98.30% |
+| ERR1797972 | BH | 27,538,352 | 27,149,180 | 98.59% |
+| ERR1797973 | BH | 27,418,670 | 27,048,916 | 98.65% |
+| ERR1797974 | BH | 24,849,674 | 24,510,716 | 98.64% |
+
+
+Mapping statistics for the three serum RNA-Seq replicates showed high alignment rates, with 98.25–98.35% of total reads successfully mapping back to the assembled E. faecium genome. Additionally, over 96% of reads were properly paired, indicating high-quality library preparation and a well-assembled reference genome. The low number of singleton and discordant mappings further supports the assembly's structural accuracy. Minimal variation between replicates suggests consistent sequencing quality and reproducibility, providing a solid foundation for downstream differential expression analysis and genome-wide interpretation of transcriptional responses in serum.
+
+The BH samples exhibited highly consistent and elevated mapping rates, with 98.59–98.65% of reads aligning back to the assembled E. faecium genome, and over 96.7% properly paired in all replicates. These values are marginally higher than those observed for the Serum condition, which ranged from 98.25% to 98.35% mapped and 96.07–96.39% properly paired. While both conditions reflect a high degree of read recovery and minimal technical noise, the slight increase in BH mapping may reflect differences in transcriptional activity, complexity, or rRNA content between rich medium and serum-grown cells. Additionally, the reduced variance across the BH samples suggests that growth in rich medium results in more stable and uniform expression profiles, whereas serum exposure may introduce more transcriptional diversity or stress-related responses that slightly affect mapping behavior. Nonetheless, both conditions yield high-quality data, reinforcing the robustness of the genome assembly and read alignment strategy.
+
 ### Differential Expression Analysis
 
-To infer about how _E. faecium_ expresses different transcripts between a rich medium (BHI) to human serum, a differential expression analysis was performed using DESeq2. RNA-seq reads from both these mediums were mapped against the indexed annotated reference genome using the BWA software, which then were sorted and indexed using SAMtools. Raw gene‐level counts were obtained with HTSeq‐count against the Prokka‐annotated Canu assembly, which tabulated the number of sequencing reads mapping to each annotated feature. The resulting matrices were imported into a DESeq2 object with experimental condition (“BH” vs. “Serum”) as the design factor, and were normalized for differences in library size, estimate dispersion, for finally testing to identify genes with statistically significant changes in expression between conditions.  The end result is a list of genes ranked by their fold‐change and adjusted p‐value, representing the transcriptional response of _E. faecium_ to growth in human serum; which was visualized using a volcano plot (Figure 5).
+The resulting matrices were imported into a DESeq2 object with experimental condition (“BH” vs. “Serum”) as the design factor, and were normalized for differences in library size, estimate dispersion, for finally testing to identify genes with statistically significant changes in expression between conditions.  The end result is a list of genes ranked by their fold‐change and adjusted p‐value, representing the transcriptional response of _E. faecium_ to growth in human serum; which was visualized using a volcano plot (Figure 5).
 
 ![Diff_expression](https://github.com/user-attachments/assets/5611bfa6-12b8-4a6b-8d35-45b8812229f3)
 **Figure 5.** Volcano plot 

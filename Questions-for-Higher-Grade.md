@@ -69,7 +69,7 @@ The structural annotation focuses on identifying gene features such as introns, 
 
 19. What types of features are detected by the software? Would you trust the prediction of some features over others and why?
 
-???????????????????????????????????????????????????????????????????????????????????????
+The annotating software Prokka is able to detect features like coding sequences (CDS), different types of RNAs (rRNAs, tRNAs,tmRNAs, ...). The prediction of these RNAs would be highly reliable as these types of features are highly conserved and have a very charcterized structure that makes them easily recognizable, while protein-coding genes (CDS) may not be as trustworthy if they do not have homolog proteins or if their homologs are not well characterized. 
 
 20. Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
@@ -86,8 +86,7 @@ There are several variants of Blast, depending on the query and database used. B
 
 23. How relevant is the output format that you choose?
 
-??????????????????????????????????????????????????????????????????????????????????????? 
-The output format of BLAST results affects both readability and downstream analysis. Tabular formats are easier to parse programmatically, while alignment views can help manually inspect hits. Choosing the right format is crucial for integrating results into annotation or comparative analysis pipelines.
+The output format of BLAST results affects readability and downstream analysis. While a human readable output is easier to read and understand, it might get more difficult to parse programmatically, a tabular format is designed to be used in other analyses like filtering or annotation, and are easier to archive in a standarized way for reproducibility.
 
 ## Mapping
 25. What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files?

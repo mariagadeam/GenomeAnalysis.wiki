@@ -117,21 +117,24 @@ No, there are no big differences between replicates. Both the number of mapped r
 The histogram of total normalized read counts per gene (log₁₀-transformed) shows a roughly right-skewed distribution, with most genes falling between 10³ and 10⁴ total counts. A small peak is observed near log₁₀(counts) ≈ 1, corresponding to genes with low expression. Using a threshold of 10 total normalized counts to consider a gene as “expressed,” 2,907 out of 3,118 genes (~93%) were identified as expressed in at least one condition. This suggests that the vast majority of the genome is transcriptionally active under the tested conditions. Genes with fewer than 10 counts are likely very weakly expressed or transcriptionally silent, potentially reflecting condition-specific regulation or technical noise.
 
 ## Expression analyses
+
 31. If your expression results differ from those in the published article, why could it be?
 
 ??????????????????????????????????????????????????????????????????????????????????????? 
 
 32. How do the different samples and replicates cluster together?
 
-??????????????????????????????????????????????????????????????????????????????????????? 
+![Heatmap](https://github.com/user-attachments/assets/22eef565-f8cb-452d-abfe-e57db3450fdb)
+
+The sample-to-sample distance heatmap reveals strong clustering by condition: the BH samples (ERR1797972, ERR1797973, ERR1797974) cluster closely together, as do the Serum samples (ERR1797971, ERR1797969, ERR1797970). This indicates that biological replicates within each condition are highly similar in terms of gene expression profiles, which supports the quality and consistency of the data. The clear separation between conditions further suggests a robust transcriptomic response to the different environments, validating the downstream differential expression analysis.
 
 33. How did you sort your differential expression results? Why?
 
-??????????????????????????????????????????????????????????????????????????????????????? 
+The differential expression results were sorted by adjusted p-value (padj) and log₂ fold change. Sorting by adjusted p-value allows prioritization of genes with statistically significant changes in expression after correcting for multiple testing, ensuring the most confident hits are reviewed first. Within the significant genes, sorting by log₂ fold change helps identify those with the strongest biological effect, distinguishing highly up- or downregulated genes that are likely to play key roles in the response to serum conditions. 
 
 34. Do you need a normalization step? What would you normalize against? Does DESeq do it?
 
-??????????????????????????????????????????????????????????????????????????????????????? 
+Yes, normalization is essential in RNA-Seq analysis to account for differences in sequencing depth and RNA composition between samples. DESeq2 performs this automatically using a method based on the median ratio of gene counts, which normalizes counts across samples without relying on external controls. This step ensures that observed differences in gene expression reflect true biological variation rather than technical bias. Therefore, it is not needed to manually normalize the data before using DESeq2.
 
 # To get a 5:
 
@@ -142,6 +145,9 @@ The histogram of total normalized read counts per gene (log₁₀-transformed) s
 
 ## Reads preprocessing
 4. How many reads have been discarded after trimming?
+
+As for the Illumina RNA, no reads were dscarded after trimming, as these were already pre-processed.
+
 5. How can this affect your future analyses and results?
 6. How is the quality of your data after trimming?
 7. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?
@@ -159,7 +165,7 @@ The read correction step helps in identifying and correcting the errors in the r
 ## Annotation
 10. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
 
-
+The used software Prokka was able to identify 3118 coding sequences (CDS), 18 rRNAs, 70 tRNAs, and a single tmRNA across the nine contigs. Compared to the reference study by Zhang et al. (2017), as they reported the number of 3095 predicted coding sequences in the chromosome and six plasmids, which is closely similar to the number found in this analysis. Minor differences could be due to the draft status of the assembly (non-circular contigs), differences in annotation tools or databases, or updates to gene models since the original study.
 
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
 

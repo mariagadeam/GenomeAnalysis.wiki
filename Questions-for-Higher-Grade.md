@@ -112,7 +112,9 @@ No, there are no big differences between replicates. Both the number of mapped r
 
 30. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
-??????????????????????????????????????????????????????????????????????????????????????? 
+![count_reads](https://github.com/user-attachments/assets/32c7ab77-4f66-4d42-9b28-d8974e08370a)
+
+The histogram of total normalized read counts per gene (log₁₀-transformed) shows a roughly right-skewed distribution, with most genes falling between 10³ and 10⁴ total counts. A small peak is observed near log₁₀(counts) ≈ 1, corresponding to genes with low expression. Using a threshold of 10 total normalized counts to consider a gene as “expressed,” 2,907 out of 3,118 genes (~93%) were identified as expressed in at least one condition. This suggests that the vast majority of the genome is transcriptionally active under the tested conditions. Genes with fewer than 10 counts are likely very weakly expressed or transcriptionally silent, potentially reflecting condition-specific regulation or technical noise.
 
 ## Expression analyses
 31. If your expression results differ from those in the published article, why could it be?

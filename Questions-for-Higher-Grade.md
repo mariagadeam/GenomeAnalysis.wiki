@@ -106,10 +106,6 @@ The observed differences in read coverage suggest that some regions of the genom
 No, there are no big differences between replicates. Both the number of mapped reads and the overall genome coverage are highly consistent across samples within each condition. All replicates show mapping rates between 98.25% and 98.65%, and genome coverage values are above 95% for nearly all contigs, especially for the chromosome. Small variations in coverage depth on minor contigs are expected due to their size or copy number, but overall, the replicates show strong technical reproducibility.
 
 ## Read counting
-29. In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
-
-??????????????????????????????????????????????????????????????????????????????????????? 
-
 30. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
 ![count_reads](https://github.com/user-attachments/assets/32c7ab77-4f66-4d42-9b28-d8974e08370a)

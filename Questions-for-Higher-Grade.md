@@ -32,7 +32,7 @@ The article used as a reference for this study obtained a total of seven contigs
 
 8. What are “contigs”, “unitigs” and “scaffolds”?
 
-The ontigs are overlapping reads merged into contiguous sequences, unitigs are unique and small assembled portions of the genome without ambiguity, and scaffolds are ordered and oriented contigs linked with gaps using paired end reads.
+The contigs are overlapping reads merged into contiguous sequences, unitigs are unique and small assembled portions of the genome without ambiguity, and scaffolds are ordered and oriented contigs linked with gaps using paired end reads.
 
 9. Do you expect the same result between different assemblers, for the same data?
 

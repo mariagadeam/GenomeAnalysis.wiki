@@ -156,7 +156,8 @@ As for the Illumina RNA, no reads were discarded after trimming, as these were a
 
 5. How can this affect your future analyses and results?
 
-The loss of 45,704 reads after trimming is relatively minor considering the total number of reads in the RNA-seq datasets. As such, it is unlikely to have a major impact on downstream analyses like differential gene expression. However, if the discarded reads had come from low-abundance transcripts, this could slightly reduce the sensitivity for detecting genes with low expression. Overall, trimming helps remove poor-quality or contaminant sequences, improving the accuracy and reliability of alignments and read quantification.
+The loss of 45,704 RNA-sq reads after trimming is relatively minor, considering the total number of reads in the RNA-seq datasets, and will probably have no major impact on downstream analyses like differential gene expression. However, if these discarded reads come from lowly expressed transcripts, then the ability and sensituvity to detect the genes with low expression will be reduced. 
+
 
 6. How is the quality of your data after trimming?
 
@@ -188,6 +189,7 @@ A total of 1,372 genes were annotated as “hypothetical protein”, which means
 ## Homology search
 14. What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches?
 
+????????????????????????????
 
 
 ## Mapping
@@ -198,16 +200,24 @@ The mRNA reads might not be mapped properly because of various possibilities suc
 
 16. Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?
 
-Some of the reads may actually derive from non coding regions of the sequence, like UTRs, non-coding RNAs or intergenic regions.
+One reason for reads not aligning to genes might be because they may actually derive from non coding regions of the sequence, like UTRs, non-coding RNAs or intergenic regions; or because they come from contamination or have a high level of sequencing errors. In the case of RNA-seq data
 
+?????????????????????????????????2
+In RNA-seq data specifically, if the annotation is incomplete or not well-matched to the organism's strain, many transcripts—especially novel isoforms or non-coding RNAs—may be missed during alignment. Also, if the RNA-seq library includes pre-mRNA, intronic reads might appear, which don’t match standard CDS annotations. The type of library preparation and whether the data is strand-specific also influences what kind of reads you get and whether they match annotated genes.
 
 ## Expression analyses
 17. What effect and implications does the p-value selection have on the expression results?
 
-The p-value threshold determines how strict we are in deciding whether a gene is differentially expressed. Choosing a lower p-value (e.g. 0.01 instead of 0.05) reduces the chance of false positives, but may also miss some true positives. Therefore, the cutoff affects the balance between sensitivity and specificity. If the threshold is too lenient, more genes may appear significant by chance.
+The p-value threshold determines how strict when deciding whether a gene is differentially expressed or not. So for example, choosing a lower p-value than default will reduce the chance of false positives, but may also miss some true positives, while a higher p-value will make more genes appear as significant just by chance. Therefore, the cutoff affects the balance between sensitivity and specificity.
 
 18. What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
+
+The q-value is the adjusted p-value, which accounts for multiple testing by controlling the False Discovery Rate (FDR), so while the p-value measures the probability of observing the result by chance, the q-value analyzes how likely it is that a significant result is actually a false positive. In RNA-seq analysis, the q-value is more appropriate for determining statistical significance because of the large number of tests being carried out at the same time.
+
+18. What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
+
 The q-value is the adjusted p-value that accounts for multiple testing by controlling the False Discovery Rate (FDR). While the p-value measures the probability of observing the result by chance, the q-value tells us how likely it is that a significant result is actually a false positive. In RNA-seq analysis, the q-value is more appropriate for determining statistical significance because of the large number of tests being conducted simultaneously.
 
-18. What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
 19. What would you do to increase the statistical power of your expression analysis?
+
+To increase statistical power, I would include more biological replicates, as this reduces variability and improves confidence in the results. Ensuring high-quality and well-normalized data also helps. Additionally, filtering out genes with very low expression before analysis can reduce noise and improve detection of real differences.

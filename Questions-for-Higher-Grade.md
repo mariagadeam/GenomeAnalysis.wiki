@@ -189,7 +189,7 @@ A total of 1,372 genes were annotated as “hypothetical protein”, which means
 ## Homology search
 14. What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches?
 
-????????????????????????????
+Both these metric are used by BLAST to evaluate the quality of the alignments produced. The bitscore is the raw-score that gets log2 scaled and normalized, and it is indipendent of the database size. A higher bit score means that the alignment is good and the sequence similarity is high. Meanwhile, the e-value or expectation value is the corrected bitscore but adjusted to sequence database size in order to correct for the increased chance of false positive hits, and therefore is dependent of its size. In this metric, the smallest the value the better the match.
 
 
 ## Mapping
@@ -200,10 +200,7 @@ The mRNA reads might not be mapped properly because of various possibilities suc
 
 16. Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?
 
-One reason for reads not aligning to genes might be because they may actually derive from non coding regions of the sequence, like UTRs, non-coding RNAs or intergenic regions; or because they come from contamination or have a high level of sequencing errors. In the case of RNA-seq data
-
-?????????????????????????????????2
-In RNA-seq data specifically, if the annotation is incomplete or not well-matched to the organism's strain, many transcripts—especially novel isoforms or non-coding RNAs—may be missed during alignment. Also, if the RNA-seq library includes pre-mRNA, intronic reads might appear, which don’t match standard CDS annotations. The type of library preparation and whether the data is strand-specific also influences what kind of reads you get and whether they match annotated genes.
+One reason for reads not aligning to genes might be because they may actually derive from non coding regions of the sequence, like UTRs, non-coding RNAs or intergenic regions; or because they come from contamination or have a high level of sequencing errors. In the case of RNA-seq data specifically, RNA is much more unstable than DNA and tehrefoer can experience degradation more easily, which could contribiute to the insertion of more sequencing error and therefore lead to a poor alignment with the genome. Also, the type of library preparation to enrich a certain type of RNA in the sample, and whether the data is strand-specifics and has overlapping genes on opposite strands, can also influence the results.
 
 ## Expression analyses
 17. What effect and implications does the p-value selection have on the expression results?
@@ -212,12 +209,9 @@ The p-value threshold determines how strict when deciding whether a gene is diff
 
 18. What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
 
-The q-value is the adjusted p-value, which accounts for multiple testing by controlling the False Discovery Rate (FDR), so while the p-value measures the probability of observing the result by chance, the q-value analyzes how likely it is that a significant result is actually a false positive. In RNA-seq analysis, the q-value is more appropriate for determining statistical significance because of the large number of tests being carried out at the same time.
-
-18. What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
-
-The q-value is the adjusted p-value that accounts for multiple testing by controlling the False Discovery Rate (FDR). While the p-value measures the probability of observing the result by chance, the q-value tells us how likely it is that a significant result is actually a false positive. In RNA-seq analysis, the q-value is more appropriate for determining statistical significance because of the large number of tests being conducted simultaneously.
+The q-value is the adjusted p-value that accounts for multiple testing by controlling the False Discovery Rate, so while the p-value measures the probability of observing the result by chance, the q-value analyzes how likely it is that a significant result is actually a false positive. In RNA-seq analysis, the q-value is more appropriate for determining statistical significance because of the large number of tests being carried out at the same time.
 
 19. What would you do to increase the statistical power of your expression analysis?
 
-To increase statistical power, I would include more biological replicates, as this reduces variability and improves confidence in the results. Ensuring high-quality and well-normalized data also helps. Additionally, filtering out genes with very low expression before analysis can reduce noise and improve detection of real differences.
+In order to increase the statistical power of the expression analysis, one of the possibilities is to include more number of samples in the study in order to improve the results and reduce the variability of it. Also, filtering the low expressed genes before the analysis can help in reducing the noise and only detect the real differences.
+

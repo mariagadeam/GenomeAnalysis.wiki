@@ -2,26 +2,61 @@
 
 ### Illumina reads quality check and pre-processing
 
-The initial step for assembling the genome of _Enterococcus faecium_ involved assessing the quality of the raw Illumina short reads. This was achieved by comparing quality metrics obtained with FastQC v0.12.0 from the raw reads and the reads after trimming using Trimmomatic v0.32, which is a tool for adapter removal and quality filtering.  After analyzing the results, no significant differences were observed in terms of quality scores or metrics between the raw and trimmed reads, and additionally, there was no detectable adapter contamination, as confirmed by the FastQC report shown in Figure 1.  These results indicate that the Illumina raw reads had already undergone pre-processing, and therefore did not require further trimming or adapter removal for downstream analyses.
+Before producing a genome assembly of the genome of _Enterococcus faecium_ with the Illumina reads, an assesment of the quality of the raw reads and a comparison with the quality of the processed reads is carried out.
+In order to pre-process the reads of interest, the software Trimmomatic v0.32 was used,  which is a tool that through a series of steps removes sequencing adapters, performs a sliding window trimming, cuts bases off the starts and ends of the reads if they do not match the minimum quality, crop the lenght to a specified number of bases, and delete them if their lenght is below the minimum. This tool is able to convert the quality scores to both Phred-33 and Phred-64. Then, quality metrics from the raw reads and the pre-processed reads were extracted through the software FastQC v0.12.0, which returns a report that contains various result sections for each FastQC module:
 
-![preprocessing_images](https://github.com/user-attachments/assets/d58e5cdc-bf9a-46c5-b966-e3ba96d7b319)
-**Figure 1.** Quality check results, common for all analysed reads: (1) Base statistics; (2) Per base sequence quality; (3) Adapter content
+* **Basic Statistics**: Showcases simple information about the sample like the name, type of quality score encoding, total number of reads, read length and GC content.
+
+* **Per base sequence quality**: Produces a box-and-whisker plot, which shows the aggregated quality score statistics at each position along all reads in the file. The expected output show show a line that stays above Q28, within the green zone.
+
+* **Per Tile Sequence Quality**: Plots the deviation from the average quality scores from each tile, in order to analyze if there was a loss in quality associated with only one part of the flowcell. This section is only shown if the Illumina library retains its original sequence identifiers.
+
+* **Per sequence quality scores**: Returns a plot of the total number of reads against the average quality score over full length of that read. The expected distribution of the average read quality if the quality is good should be tight in the upper range of the plot.
+
+* **Per base sequence content**: Reports a plot with the percent of bases called for each nucleotides at each position across all reads in the file, which should keep a similar proportion between the percentage of adenine and thymine, and between the percentage of cytosine and guanine.
+
+* **Per sequence GC content**: Displays a plot of the number of reads against the GC percentage per read.  For whole-genome sequencing, this should resemble a normal distribution centered around the organism’s average GC content. RNA-Seq data, however, may show deviations due to varying transcript GC content, and slight warnings can be considered acceptable.
+
+* **Per base N content**: Returns the percent of bases at each position or bin with no base call, should not show any part of the curve above zero if there is no problem.
+
+* **Sequence Duplication Levels**:  Indicates the proportion of reads that are present a given number of times across the dataset. High duplication levels may result from PCR amplification or naturally high expression levels in RNA-Seq, while high levels of duplication is concerning in DNA-Seq.
+
+* **Overrepresented Sequences**: Lists sequences appearing more frequently than expected (≥ 0.1% of reads). DNA-Seq should ideally show no such sequences, RNA-Seq often includes highly abundant transcripts or residual adapter content.
+
+* **Adapter Content**:  Plots the fraction of adapter sequences within reads. Ideally, adapters should be absent, but read-through into adapters can occur with short inserts, which is more likely in RNA-Seq libraries.
+
+* **Kmer Content**: Measures overrepresented short nucleotide sequences (kmers) at specific positions within reads. An even distribution is what is expected, but RNA-Seq data may naturally contain biased kmers due to highly expressed transcripts. 
+
+The FastQC reports were obtained for the raw reads and for the processed reads from Trimmomatic. All the reads showed a great consistency in all metrics, so a single explanation for all samples will be given. The per base sequence quality for the forward and the reverse reads, which indicates that the aggregated quality score statistics for all reads are good. All plots from the per tile sequence quality section showed only cold colours, indicating that quality is above the average for that base in the run. The per sequence quality score analysis shows that the average quality of the reads is above Q30, which indicates that the data has a good quality. The per base sequence content plots show that the proportions of all bases remain stable accross the read, with T and A having similar percentages, and C and G having similar percentages too. The GC content distribution show that the obtained GC count per read matches the theoretical distribution, with a peak at around 38%, meaning that there are no bias and that the reads are similar to what would be ideally expected. The per base N content plot shows zero percentage of bases without base call, which means that there is no ambiguity in the read sequences. The sequence lenght plot shows a very tight distribution of sequence lengths centered around 90 bp, indicating uniform read length across the dataset. The sequence duplication levels plots show that the majority of sequences appear only once and almost no duplications have been discovered, with around 80-85% of sequences possibly remaining after deduplication. No overrepresented sequences were detected and also no adapter content.
+
+FIGURE 1 RAW READS
+
+FIGURE 2 TRIMMED READS
+
+After analyzing the results, no significant differences were observed in terms of quality scores or metrics between the raw and trimmed reads, and additionally, there was no detectable adapter contamination, as confirmed by the FastQC report shown in Figure 1 and Figure 2. These results indicate that the Illumina raw reads had already undergone pre-processing, and therefore did not require further trimming or adapter removal for downstream analyses. 
 
 ### PacBio and hybrid assembly
 
-For the next step to reconstruct the _Enterococcus faecium_ genome, two complementary assembly strategies were employed: a long-read assembly using PacBio reads, and a hybrid assembly combining Illumina and Oxford Nanopore reads. For the long-read assembly, raw PacBio reads were corrected, trimmed, and assembled using Canu v2.2; and in parallel, a hybrid assembly was performed using SPAdes v4.1.0 with Illumina short reads in combination with Nanopore long reads. As discussed before, raw Illumina reads were already pre-processed and clean, so these ones were the ones used for the assembly.
+To reconstruct the _Enterococcus faecium_ genome, two complementary assembly strategies were employed: a long-read assembly using PacBio data, and a hybrid assembly combining Illumina and Oxford Nanopore reads. For the long-read assembly, the software Canu v2.2 was used, which is specifically designed for handling noisy long-read data such as that produced by PacBio, and it operates through three main stages: error correction of the raw reads, trimming of low-quality regions, and finally, genome assembly. 
+
+In parallel, a hybrid assembly was conducted using SPAdes v4.1.0, which supports the integration of high-accuracy short reads from Illumina with the long reads from Nanopore to overcome the limitations of each data type when used alone. SPAdes builds the assembly through an iterative k-mer approach and includes modules that are able to resolve repeats and correct errors by taking into account the complementary strengths of both read types. In this analysis, the Illumina reads had already been pre-processed and filtered for quality, so the raw reads were directly used in the SPAdes pipeline without the need for further trimming or adapter removal. 
 
 ### Assembly evaluation
 
-Both genome assemblies were evaluated using the software QUAST v5.3.0, a tool that measures assembly statistics such as N50, total length, and number of contigs. The long-read assembly generated with Canu resulted in a total of nine contigs, which is similarly close to that reported in the reference study by Zhang et al. (2017), which identified seven contigs (six plasmids and one chromosomal sequence). 
-In contrast, the hybrid assembly produced 79 contigs which can be associated with an inability of the assembler to close gaps between contigs and therefore, producing a fragmented genome. Furthermore, the chromosomal sequence within the hybrid assembly appears highly fragmented, with the longest contig measuring only 550,349 nucleotides, which is significantly shorter than the full chromosomal length of 2,765,010 nucleotides. However, the PacBio assembly resulted in a total length of 2,763,567 nucleotides, suggesting that the chromosome was nearly completely reconstructed. Therefore, the Canu assembly demonstrates the overall best results in contiguity and completeness, and will be used for downstream analyses like SNP calling and differential expression analysis.
-
+Both genome assemblies were evaluated using the software QUAST (Quality Assessment Tool for Genome Assemblies) v5.3.0, a tool that measures assembly statistics such as N50, total length, and number of contigs. The long-read assembly generated with Canu resulted in a total of nine contigs, which is similarly close to that reported in the reference study by Zhang et al. (2017), which identified seven contigs (six plasmids and one chromosomal sequence). 
+In contrast, the hybrid assembly produced 79 contigs which can be associated with an inability of the assembler to close gaps between contigs and therefore, producing a more fragmented genome. Furthermore, this fragmentation is also reflected in the largest contig obtained, which represents the chromosomal sequence, which is only 550,349 nucleotides long and also is significantly shorter than the full chromosomal length of 2,765,010 nucleotides. However, the PacBio assembly resulted in a total length of 2,763,567 nucleotides, suggesting that the chromosome was nearly completely reconstructed. 
+The N50 value, a metric used to assess assembly contiguity, was much longer for the PacBio assembly (2,763,567) than for the hybrid (279,757), and the L50 was higher (4) in the hybrid than in the PacBio (1), confirming the better contiguity of the latter. Both assemblies had similar GC content (around 37.7%) and contained 0 N's per 100 kbp, indicating no ambiguous bases. Therefore, the Canu assembly demonstrates the overall best results in contiguity and completeness, and will be used for downstream analyses like SNP calling and differential expression analysis.
 
 **Table 1.** Statistics about reference assembly and obtained assemblies
 |  | Reference | PacBio Assembly | Hybrid Assembly |
 |--|-----------|-----------------|-----------------|
 | Number of contigs | 7 (6 plasmids + 1 chromosome) | 9 | 79 |
 | Largest contig | 2,765,010 (chromosome sequence) | 2,763,567 | 550,349 |
+| Total lenght | - | 3,135,573 | 3110784 |
+| GC (%) | - | 37.79 | 37.65 |
+| N50 | - | 2763567 | 279757 |
+| L50 | - | 1 |  4 |
+| # N's per 100 kbp | - | 0.00 | 0.00 |
 
 
 ## Annotation

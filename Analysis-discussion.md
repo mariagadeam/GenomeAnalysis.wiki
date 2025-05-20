@@ -52,7 +52,7 @@ The N50 value, a metric used to assess assembly contiguity, was much longer for 
 |--|-----------|-----------------|-----------------|
 | Number of contigs | 7 (6 plasmids + 1 chromosome) | 9 | 79 |
 | Largest contig | 2,765,010 (chromosome sequence) | 2,763,567 | 550,349 |
-| Total lenght | - | 3,135,573 | 3110784 |
+| Total length | - | 3,135,573 | 3110784 |
 | GC (%) | - | 37.79 | 37.65 |
 | N50 | - | 2763567 | 279757 |
 | L50 | - | 1 |  4 |
@@ -63,23 +63,48 @@ The N50 value, a metric used to assess assembly contiguity, was much longer for 
 
 ![annotation_artemis](https://github.com/user-attachments/assets/58402b23-1386-4488-a61e-89de8f41caf7)
 
-**Figure 2.** Artemis view of the Prokka‐annotated Canu assembly of _Enterococcus faecium_ E745.
+**Figure 3.** Artemis view of the Prokka‐annotated Canu assembly of _Enterococcus faecium_ E745.
 
-The Canu assembly (9 contigs, 3.14 Mbp total) was annotated using Prokka v1.45-5b58020 and visualized in Artemis, allowing visual inspection of predicted features and sequence context. Prokka identified 3118 coding sequences (CDS), 18 rRNAs, 70 tRNAs, and a single tmRNA across the nine contigs. In Artemis, these CDS annotations appear along the genome with interspersed rRNA operons, numerous tRNA loci, and the lone tmRNA gene required for trans‐translation, reflecting the typical gene density for an _E. faecium_. The distribution and number of RNAs are consistent with those observed in *E. faecium* genomes, confirming that our assembly captures both the protein‐coding regions and essential noncoding RNA elements with high accuracy and structural integrity.
+The Canu assembly, which consisted of 9 contigs and a total of 3.14 Mbp, was annotated using Prokka v1.45-5b58020, a prokaryotic genome annotation tool that integrates several programs such as Prodigal, RNAmmer, and Aragorn; to predict and annotate features like coding sequences (CDSs), ribosomal RNAs (rRNAs), transfer RNAs (tRNAs), and other genomic elements. This analysis with Prokka resulted in 3118 coding sequences, 18 rRNAs, 70 tRNAs, and a single tmRNA annotated across the nine contigs, which match well with those expected from the genome of _Enterococcus faecium_.
+
+Furthermore, the annotated genome was visualized using Artemis, which is a tool that allows the examination of genome features in the given sequence, helping to identify potential structural anomalies, gene duplications, or misannotations. The Prokka annotated features appeared well distributed along the genome, with CDSs densely packed as is typical for bacterial genomes; along with interspersed rRNA operons, numerous tRNA loci, and the lone tmRNA gene, which are critical for proper gene expression and translation. The number and distribution of both, coding and regulatory features, reflects the expected gene density for an _E. faecium_ and indicates that the annotation was succesfully performed, producing a high quality functionally complete genome.
 
 ![mummer](https://github.com/user-attachments/assets/0e34beb5-7040-4af7-a02e-3261c6d61808)
 
-**Figure 3.** Whole‐genome alignment of _E. faecium_ strain E745 (Canu-assembled PacBio contigs) againstthe strain SRR24 (GCF_009734005.1), visualized by MUMmerplot. Forward matches are shown in blue and inverted matches in red. 
+**Figure 4.** Whole‐genome alignment of _E. faecium_ strain E745 (Canu-assembled PacBio contigs) against the strain SRR24 (GCF_009734005.1), visualized by MUMmerplot. Forward matches are shown in blue and inverted matches in red. 
 
-The synteny between our PacBio‐derived long‐read assembly of _E. faecium_ and the published genome of strain SRR24 (NCBI accession) was analysed using MUMmerplot v4.0.0rc1. The resulting plot displays two diagonal blue lines and two diagonal red lines. The direct alignments with the same orientation between both genomes are represented through the forward diagonal blue lines, and correspond to highly conserved regions between both strains. The fact that the line is broken and dispersed instead of a single continuous diagonal line probably accounts for the fact that the contigs produced during the assembly were not circularized and instead the genome shows as multiple linear pieces.
-However, an inverted red line can also be seen, which would indicate inversions between the sequences because of biological differences between both strains or could also be caused by an incomplete or incorrect assembly. Meanwhile, the scattered red and blue dots  throughout the whole plot suggest small variations, such as insertions or deletions, between strains or a fragmented assembly.
+The synteny between our PacBio long‐read assembly of _E. faecium_ and the publicly available genome of strain SRR24 (NCBI accession) was analysed using MUMmerplot v4.0.0rc1, which is a visualization tool part of the MUMmer alignment tool. This softwares identifies maximal unique matches or MUMs between sequences and extends them to identify longer alignment blocks, which are then used by MUMmerplot to generate a dot plot that helps to visualize conserved syntenic regions, sequence rearrangements, and structural variations between genomes.
+
+The resulting plot displays two diagonal blue lines and two diagonal red lines, in which the direct alignments with the same orientation between both genomes are represented through the forward diagonal blue lines, and correspond to highly conserved regions between both strains. The fact that the line is broken and dispersed instead of a single continuous diagonal line probably accounts for the fact that the contigs produced during the assembly were not circularized and instead the genome shows as multiple linear pieces, as well as the assembly of the plasmids being fragmented in more contigs than what was expected.
+However, an inverted red line can also be seen, which would indicate inversions between the sequences because of biological differences between both strains or could also be caused by an incomplete or incorrect assembly. Meanwhile, the scattered red and blue dots throughout the whole plot suggest small variations, such as insertions or deletions, between strains or a fragmented assembly; which can either reflect the genetic diversity between the strains or the gaps in alignment due to poorly resolved regions.
+
 
 ### Variant calling
+
+In order to identify sequence variation within _Enterococcus faecium_, a variant calling and SNP analysis step was carried out by comparing the Illumina short reads against a reference genome. The detection of these variants allow to further study functional changes, evolutionary differences, and strain-specific adaptations. Firstly, the Burrows-Wheeler Aligner (BWA) v0.7.18 helped indexing the assembled genome sequence compressing it and making it faster to search by using the Burrows-Wheeler Transform (BWT), and then was used to align the short sequencing reads against it. Then, the resulting alignments were sorted by genomic coordinates and indexed for quick access using Samtools v1.20. The variants were then identified using Bcftools v1.20, beginning with a pileup step to summarize base calls across the genome and annotate fields such as allele and read depth, and followed by a variant calling step with haploid settings appropriate for bacterial genomes. 
+This analysis revealed 263 total variants, with 37 SNPs (single nucleotide polymorphisms) and 226 indels (insertions/deletions). These results showcase that most variants are indels (86% of the all variants), which aligns with what was expected, as they can play key roles in adaptation of bacterial species to environmental stresses like antibiotic exposure due to the more dramatic effect on gene function compared to SNPs. Furthermore, the transition-to-transversion (Ts/Tv) ratio was calculated and revealed a value close to 1.06, which falls within the expected range for bacterial genomes and suggests reliable SNP detection.
+
+
+**Table 2.** Summary of detected genetic variants in _Enterococcus faecium_
 
 | Total variants | 263 |
 | -------------- | --- |
 | SNPs | 37 |
 | Indels | 226 |
+
+
+In order to further infer about the nature and location of these SNPs through the genome, extra analyses were carried out including extra Illumina data from a similar study by McGann et al.(2016) to strengthen the significance of the obtained results. For this, all new reads were aligned to the indexed assembled genome and the snp calling steps were carried out the same way it was described above, while also using the Picard v3.1.1 tool to generate a dictionary of the genome assembly which lists each contig name and its length, along with a unique MD5 checksum for reference validation. Then, the information about the variants was collected and produced a table with it using the Genome Analysis Toolkit (GATK) v4.3.0.0, which extracts key information such as chromosome location, position, reference and alternate alleles.
+The produced table was then used to characterize SNPs by type and distribution, with bar plots to identify the most frequent nucleotide substitutions and dot plots to assess their spatial distribution along the genome to try to find possible hotspots of variation or regions under selective pressure.
+
+![Rplot](https://github.com/user-attachments/assets/98227f9b-c080-4987-8a59-9c081481c9d0)
+**Figure 5.** Distribution of SNP types by transition/transversion classification
+
+The extra SNP analysis revealed that the type of variation that appeared more frequently were transitions compared to transversions, which is the most common case due to the biochemical properties of DNA replication and repair, since the latter type are are more deleterious to secondary structures than transitions. Therefore, this results aligns with what was expected and showcases the high quality of the obtained SNP results.
+
+![snp_position_distrubution](https://github.com/user-attachments/assets/d592150a-83c0-4611-8bca-65f81cbff47f)
+**Figure 6.** Genomic distribution of SNPs across the _Enterococcus faecium_ chromosome
+
+The absence of clear clustering in the plot shows that mutations are distributed relatively uniformly accross the genome, rather than being concentrated in specific genomic regions which can suggest selective sweeps or horizontally acquired regions. However, a more detailed analysis correlating the variant positions with annotated genomic features would be necessary to determine whether certain functional elements such as virulence or antibiotic resistance genes have higher mutation rates.
 
 ## Transcriptome analysis
 ### RNA reads quality check and pre-processing
@@ -91,6 +116,8 @@ The methodology and softwares used for the quality check and processing of the r
 **Figure 4.** Quality check results
 
 Across the quality reports of different reads both from serum and brain heart infusion broth, there is little difference between the pre- and post-trimming quality metrics, including the per-base sequence quality and adapter content. While there is a small decrease in the total number of sequences, likely due to the removal of a few low-quality or short reads, the overall consistency in quality profiles indicates that additional trimming may not be necessary for these datasets, as they likely were already preprocessed.
+, the RNA-seq Illumina data showed worse results in per tile sequence quality, per base sequence content, per sequence GC content, sequence lenght distribution, sequence duplication levels and overrepresented sequences, but these statistics did not improve even after processing with Trimmomatic. However, other basic statistics as adapter content and per base sequence quality were not worrying, and no sequences were flagged as poor quality, so the data was acceptable to use in further downstream analyses.
+ In the case of fails, these were reported in sequence duplications levels and in the overrepresented sequences. The first ones could have been produced because of redundacy of fragments due too much amplification during PCR, or due to highly expressed genes producing many more reads than others less expressed. This problem would lead to an overrepresentation of those sequences during variant caling analyses and a skew in expression levels, which then would need a normalization step in order to infer about distribution of the counts per gene and differential expression analyses. The fail in overrepresented sequences could be generated by contaminants or by some transcripts being more abundant than expected because of them being highly expressed, as explained before. Similar to the previous problem, this fail could skew expression or abundance estimates, while also possibly causing misalignments due to the overrepresentation of some sequences.
 
 ### Mapping, sorting and indexing of reads
 
@@ -100,7 +127,7 @@ Mapping statistics for the three serum RNA-Seq replicates showed high alignment 
 
 The BH samples exhibited highly consistent and elevated mapping rates, with 98.59–98.65% of reads aligning back to the assembled E. faecium genome, and over 96.7% properly paired in all replicates. These values are marginally higher than those observed for the Serum condition, which ranged from 98.25% to 98.35% mapped and 96.07–96.39% properly paired. While both conditions reflect a high degree of read recovery and minimal technical noise, the slight increase in BH mapping may reflect differences in transcriptional activity, complexity, or rRNA content between rich medium and serum-grown cells. Additionally, the reduced variance across the BH samples suggests that growth in rich medium results in more stable and uniform expression profiles, whereas serum exposure may introduce more transcriptional diversity or stress-related responses that slightly affect mapping behavior. Nonetheless, both conditions yield high-quality data, reinforcing the robustness of the genome assembly and read alignment strategy.
 
-**Table 2.** Smth
+**Table 3.** Smth
 
 | Sample | Condition | Total reads | Mapped reads | Percentage mapped |
 | ------ | --------- | ----------- | ------------ | ----------------- |
@@ -113,7 +140,7 @@ The BH samples exhibited highly consistent and elevated mapping rates, with 98.5
 
 The coverage results across all BH and Serum samples show consistently high genome coverage, especially for the main chromosomal contig (tig00000001), which maintains ~96–97% coverage and average depths ranging from ~708x to ~938x. Most plasmid-like contigs (e.g., tig00000002, tig00000005) also show strong and consistent coverage across replicates, with high mean depths and >95% base coverage. However, smaller contigs such as tig00000004, tig00000006, and tig00000009 show lower coverage, both in percentage and depth, and tend to fluctuate more between samples.
 
-**Table 3.** 
+**Table 4.** 
 
 | Sample        | Mapped Reads  | Chr Coverage (%) | Chr Mean Depth | Plasmid5 Coverage (%) | Plasmid5 Mean Depth |
 |---------------|----------------|------------------|----------------|------------------------|----------------------|

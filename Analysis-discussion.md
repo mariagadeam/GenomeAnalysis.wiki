@@ -43,7 +43,7 @@ In parallel, a hybrid assembly was conducted using SPAdes v4.1.0, which supports
 
 ### Assembly evaluation
 
-Both genome assemblies were evaluated using the software QUAST (Quality Assessment Tool for Genome Assemblies) v5.3.0, a tool that measures assembly statistics such as N50, total length, and number of contigs. The long-read assembly generated with Canu resulted in a total of nine contigs, which is similarly close to that reported in the reference study by Zhang et al. (2017), which identified seven contigs (six plasmids and one chromosomal sequence). 
+Both genome assemblies were evaluated using the software QUAST (Quality Assessment Tool for Genome Assemblies) v5.3.0, a tool that measures assembly statistics such as N50, total length, and number of contigs. The long-read assembly generated with Canu resulted in a total of nine contigs, which is similarly close to that reported in the reference study by Zhang _et al_. (2017), which identified seven contigs (six plasmids and one chromosomal sequence). 
 In contrast, the hybrid assembly produced 79 contigs which can be associated with an inability of the assembler to close gaps between contigs and therefore, producing a more fragmented genome. Furthermore, this fragmentation is also reflected in the largest contig obtained, which represents the chromosomal sequence, which is only 550,349 nucleotides long and also is significantly shorter than the full chromosomal length of 2,765,010 nucleotides. However, the PacBio assembly resulted in a total length of 2,763,567 nucleotides, suggesting that the chromosome was nearly completely reconstructed. 
 The N50 value, a metric used to assess assembly contiguity, was much longer for the PacBio assembly (2,763,567) than for the hybrid (279,757), and the L50 was higher (4) in the hybrid than in the PacBio (1), confirming the better contiguity of the latter. Both assemblies had similar GC content (around 37.7%) and contained 0 N's per 100 kbp, indicating no ambiguous bases. Therefore, the Canu assembly demonstrates the overall best results in contiguity and completeness, and will be used for downstream analyses like SNP calling and differential expression analysis.
 
@@ -132,37 +132,37 @@ Mapping statistics for the three serum RNA-Seq replicates showed high alignment 
 | Sample | Condition | Total reads | Mapped reads | Percentage mapped |
 | ------ | --------- | ----------- | ------------ | ----------------- |
 | ERR1797969 | Serum | 26,141,126 | 25,715,169 | 98.25% |
-| ERR1797970 | Serum | 29,422,980 | 28,938,864 | 98.35% |
+| ERR1797970 | Serum | 29,422,980 | 28,938,864 | 98.35% | 
 | ERR1797971 | Serum | 28,111,999 | 27,633,008 | 98.30% |
-| ERR1797972 | BH | 27,538,352 | 27,149,180 | 98.59% |
+| ERR1797972 | BH | 27,538,352 | 27,149,180 | 98.59% | 
 | ERR1797973 | BH | 27,418,670 | 27,048,916 | 98.65% |
-| ERR1797974 | BH | 24,849,674 | 24,510,716 | 98.64% |
+| ERR1797974 | BH | 24,849,674 | 24,510,716 | 98.64% | 
 
-Moreover, the coverage results across all BH and Serum samples show consistent values with no big differences between replicates, especially for the main chromosomal contig, which is the longest one, that maintains ~96–97% coverage and average depths ranging from ~708x to ~938x. Most plasmid-like contigs (e.g., tig00000002, tig00000005) also show strong and consistent coverage across replicates, with high mean depths and >95% base coverage. However, smaller contigs such as tig00000004, tig00000006, and tig00000009 show lower coverage, both in percentage and depth, and tend to fluctuate more between samples.
+Moreover, while the chromosomal contig (contig 1) shows a consistent high read coverage (~96–97%) and mean depth (700–900×), the rest of the contigs, that represent the bacterial plasmids, show much variability between both replicates and genomic elements.  For instance, contig 5 displays some of the highest mean depths, ranging from 301.9× to 1389.5×, and contig 4 has lower coverage percentages and mean depths.These results show that although the reads seem to have mapped well to chromosome sequence, they did not map well to the plasmid sequences, which could be explained by the fact that the plasmids are likely fragmented and only partially assembled, since these are represented in 8 total contigs instead of the 6 found in the reference article by Zhang _et al_. (2017).
 
+**Table 4.** Coverage statistics of all contigs across samples.
 
-**Table 4.** Genome and plasmid coverage statistics across samples.
-
-| Sample        | Mapped Reads  | Chr Coverage (%) | Chr Mean Depth | Plasmid5 Coverage (%) | Plasmid5 Mean Depth |
-|---------------|----------------|------------------|----------------|------------------------|----------------------|
-| ERR1797969    | 25,715,169     | 95.91            | 708.5          | 98.09                 | 1118.1               |
-| ERR1797970    | 28,938,864     | 96.73            | 808.2          | 98.87                 | 1389.5               |
-| ERR1797971    | 27,633,008     | 96.35            | 757.6          | 98.42                 | 1250.1               |
-| ERR1797972    | 27,149,180     | 97.29            | 936.1          | 98.76                 | 350.2                |
-| ERR1797973    | 27,048,916     | 97.34            | 938.0          | 98.96                 | 339.9                |
-| ERR1797974    | 24,510,716     | 97.21            | 847.7          | 98.82                 | 301.9                |
+| Sample      | Contig 1 Cov (%) | Contig 1 Depth | Contig 2 Cov (%) | Contig 2 Depth | Contig 3 Cov (%) | Contig 3 Depth | Contig 4 Cov (%) | Contig 4 Depth | Contig 5 Cov (%) | Contig 5 Depth | Contig 6 Cov (%) | Contig 6 Depth | Contig 7 Cov (%) | Contig 7 Depth | Contig 8 Cov (%) | Contig 8 Depth | Contig 9 Cov (%) | Contig 9 Depth |
+|-------------|-------------|-----------|------------|----------|------------|----------|------------|----------|------------|----------|------------|----------|------------|----------|------------|----------|------------|----------|
+| ERR1797969  | 95.91       | 708.5     | 97.60      | 168.0    | 96.25      | 216.7    | 86.05      | 30.5     | 98.09      | 1118.1   | 95.95      | 54.7     | 96.04      | 310.8    | 96.18      | 38.1     | 93.95      | 121.8    |
+| ERR1797970  | 96.73       | 808.2     | 98.58      | 195.8    | 98.80      | 273.9    | 86.77      | 35.9     | 98.87      | 1389.5   | 96.62      | 61.7     | 96.63      | 352.2    | 96.90      | 46.6     | 96.28      | 141.2    |
+| ERR1797971  | 96.35       | 757.6     | 97.95      | 178.9    | 95.96      | 255.1    | 86.07      | 31.9     | 98.42      | 1250.1   | 96.00      | 60.7     | 97.66      | 322.6    | 94.79      | 42.7     | 94.96      | 127.7    |
+| ERR1797972  | 97.29       | 936.1     | 98.21      | 105.5    | 98.19      | 155.0    | 88.15      | 29.1     | 98.76      | 350.2    | 95.63      | 45.3     | 96.37      | 117.9    | 95.69      | 25.8     | 93.87      | 101.8    |
+| ERR1797973  | 97.34       | 938.0     | 98.12      | 108.7    | 97.35      | 175.0    | 86.59      | 27.3     | 98.96      | 339.9    | 96.04      | 42.3     | 95.50      | 123.1    | 95.87      | 25.0     | 95.76      | 109.8    |
+| ERR1797974  | 97.21       | 847.7     | 98.03      | 98.7     | 98.30      | 151.6    | 86.30      | 26.5     | 98.82      | 301.9    | 95.03      | 37.6     | 95.34      | 110.4    | 95.47      | 23.4     | 96.27      | 99.8     |
 
 
 ### Differential Expression Analysis
 
-The resulting matrices were imported into a DESeq2 object with experimental condition (“BH” vs. “Serum”) as the design factor, and were normalized for differences in library size, estimate dispersion, for finally testing to identify genes with statistically significant changes in expression between conditions.  The end result is a list of genes ranked by their fold‐change and adjusted p‐value, representing the transcriptional response of _E. faecium_ to growth in human serum; which was visualized using a volcano plot (Figure 5).
+The resulting read count matrices were imported into a DESeq2, which is tool designed for differential gene expression analysis, used in this study to compare the transcriptomic profiles of the bacteria between the two conditions. The process inlcuded setting the experimental condition (“BH” vs. “Serum”) as the design condition, and normalizing for differences in library size and sequencing depth, estimating the dispersion across replicates, and then testing each gene to identify if they have statistically significant changes in expression between both conditions. The result shows a list of genes ranked by their fold‐change and an adjusted p‐value for multiple testing, where the genes that are significantly upregulated or downregulated in response to serum exposure can be found; which was visualized using a volcano plot (Figure 5).
 
 ![Diff_expression](https://github.com/user-attachments/assets/5611bfa6-12b8-4a6b-8d35-45b8812229f3)
-**Figure 5.** Volcano plot 
+**Figure 5.** Volcano plot showing log₂ fold changes versus statistical significance (-log₁₀ p-values) for all detected transcripts. Dashed lines indicate significance thresholds (p<0.05, |log₂FC|>1).
 
-The identified upregulated genes in serum, which show a large magnitude changes (|Log₂FC| ≥ 1) and strong statistical support (adjusted p-value < 0.05), match with those mentioned in the reference article, and which are involved in nucleotide biosynthesis and carbohydrate uptake like purS, purQ, purC, purL, purF and purM. Therefore, we can assume that these genes upregulated in serum are metabolic pathways essential for bloodstream survival and potential targets for anti-infective development.
+The identified upregulated genes in serum, which show a large magnitude changes (|Log₂FC| ≥ 1) and strong statistical support (adjusted p-value < 0.05), match with those mentioned in the reference article by Zhang _et al_ (2017), and which are involved in nucleotide biosynthesis and carbohydrate uptake like purS, purQ, purC, purL, purF and purM. Therefore, we can assume that these genes upregulated in serum are metabolic pathways essential for bloodstream survival and potential targets for anti-infective development.
 
-**Table 2.** Genes differentialy expressed
+
+**Table 2.** Top differentially expressed genes between BH and Serum conditions, where all genes meet significance thresholds (padj < 0.05) with extremely low adjusted p-values (range: 10⁻²⁹⁵ to 10⁻⁷³).
 
 | ID | Gene Name | log2FoldChange | lfcSE | stat | pvalue | padj |
 | --- | -------- | -------------- | ----- | ---- | ------ | ---- |

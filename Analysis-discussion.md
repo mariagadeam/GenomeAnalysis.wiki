@@ -47,7 +47,7 @@ Both genome assemblies were evaluated using the software QUAST (Quality Assessme
 In contrast, the hybrid assembly produced 79 contigs which can be associated with an inability of the assembler to close gaps between contigs and therefore, producing a more fragmented genome. Furthermore, this fragmentation is also reflected in the largest contig obtained, which represents the chromosomal sequence, which is only 550,349 nucleotides long and also is significantly shorter than the full chromosomal length of 2,765,010 nucleotides. However, the PacBio assembly resulted in a total length of 2,763,567 nucleotides, suggesting that the chromosome was nearly completely reconstructed. 
 The N50 value, a metric used to assess assembly contiguity, was much longer for the PacBio assembly (2,763,567) than for the hybrid (279,757), and the L50 was higher (4) in the hybrid than in the PacBio (1), confirming the better contiguity of the latter. Both assemblies had similar GC content (around 37.7%) and contained 0 N's per 100 kbp, indicating no ambiguous bases. Therefore, the Canu assembly demonstrates the overall best results in contiguity and completeness, and will be used for downstream analyses like SNP calling and differential expression analysis.
 
-**Table 1.** Statistics about reference assembly and obtained assemblies
+**Table 1.** Statistics about reference assembly and obtained assemblies.
 |  | Reference | PacBio Assembly | Hybrid Assembly |
 |--|-----------|-----------------|-----------------|
 | Number of contigs | 7 (6 plasmids + 1 chromosome) | 9 | 79 |
@@ -67,7 +67,7 @@ The N50 value, a metric used to assess assembly contiguity, was much longer for 
 
 The Canu assembly, which consisted of 9 contigs and a total of 3.14 Mbp, was annotated using Prokka v1.45-5b58020, a prokaryotic genome annotation tool that integrates several programs such as Prodigal, RNAmmer, and Aragorn; to predict and annotate features like coding sequences (CDSs), ribosomal RNAs (rRNAs), transfer RNAs (tRNAs), and other genomic elements. This analysis with Prokka resulted in 3118 coding sequences, 18 rRNAs, 70 tRNAs, and a single tmRNA annotated across the nine contigs, which match well with those expected from the genome of _Enterococcus faecium_.
 
-Furthermore, the annotated genome was visualized using Artemis, which is a tool that allows the examination of genome features in the given sequence, helping to identify potential structural anomalies, gene duplications, or misannotations. The Prokka annotated features appeared well distributed along the genome, with CDSs densely packed as is typical for bacterial genomes; along with interspersed rRNA operons, numerous tRNA loci, and the lone tmRNA gene, which are critical for proper gene expression and translation. The number and distribution of both, coding and regulatory features, reflects the expected gene density for an _E. faecium_ and indicates that the annotation was succesfully performed, producing a high quality functionally complete genome.
+Furthermore, the annotated genome was visualized using Artemis, which is a tool that allows the examination of genome features in the given sequence, helping to identify potential structural anomalies, gene duplications, or misannotations. The Prokka annotated features appeared well distributed along the genome, with CDSs densely packed along with interspersed rRNA operons, numerous tRNA loci, and the lone tmRNA gene, which are critical for proper gene expression and translation. The number and distribution of both, coding and regulatory features, reflects the expected gene density for an _E. faecium_ and indicates that the annotation was succesfully performed, producing a high quality functionally complete genome.
 
 ![mummer](https://github.com/user-attachments/assets/0e34beb5-7040-4af7-a02e-3261c6d61808)
 
@@ -85,7 +85,7 @@ In order to identify sequence variation within _Enterococcus faecium_, a variant
 This analysis revealed 263 total variants, with 37 SNPs (single nucleotide polymorphisms) and 226 indels (insertions/deletions). These results showcase that most variants are indels (86% of the all variants), which aligns with what was expected, as they can play key roles in adaptation of bacterial species to environmental stresses like antibiotic exposure due to the more dramatic effect on gene function compared to SNPs. Furthermore, the transition-to-transversion (Ts/Tv) ratio was calculated and revealed a value close to 1.06, which falls within the expected range for bacterial genomes and suggests reliable SNP detection.
 
 
-**Table 2.** Summary of detected genetic variants in _Enterococcus faecium_
+**Table 2.** Summary of detected genetic variants in _Enterococcus faecium_.
 
 | Total variants | 263 |
 | -------------- | --- |
@@ -97,12 +97,12 @@ In order to further infer about the nature and location of these SNPs through th
 The produced table was then used to characterize SNPs by type and distribution, with bar plots to identify the most frequent nucleotide substitutions and dot plots to assess their spatial distribution along the genome to try to find possible hotspots of variation or regions under selective pressure.
 
 ![Rplot](https://github.com/user-attachments/assets/98227f9b-c080-4987-8a59-9c081481c9d0)
-**Figure 5.** Distribution of SNP types by transition/transversion classification
+**Figure 5.** Distribution of SNP types by transition/transversion classification.
 
 The extra SNP analysis revealed that the type of variation that appeared more frequently were transitions compared to transversions, which is the most common case due to the biochemical properties of DNA replication and repair, since the latter type are are more deleterious to secondary structures than transitions. Therefore, this results aligns with what was expected and showcases the high quality of the obtained SNP results.
 
 ![snp_position_distrubution](https://github.com/user-attachments/assets/d592150a-83c0-4611-8bca-65f81cbff47f)
-**Figure 6.** Genomic distribution of SNPs across the _Enterococcus faecium_ chromosome
+**Figure 6.** Genomic distribution of SNPs across the _Enterococcus faecium_ chromosome.
 
 The absence of clear clustering in the plot shows that mutations are distributed relatively uniformly accross the genome, rather than being concentrated in specific genomic regions which can suggest selective sweeps or horizontally acquired regions. However, a more detailed analysis correlating the variant positions with annotated genomic features would be necessary to determine whether certain functional elements such as virulence or antibiotic resistance genes have higher mutation rates.
 
@@ -111,23 +111,23 @@ The absence of clear clustering in the plot shows that mutations are distributed
 
 The methodology and softwares used for the quality check and processing of the reads, for both the brain heart infusion broth and the serum samples, is identical to the one used for the genomic reads. Trimmomatic was used to trim Illumina sequencing adapters and deleting low quality and short reads, while FastQC was used to analyse the quality of those reads before and after the filtering. 
 
-![RNA_processing_stats](https://github.com/user-attachments/assets/09ac76f7-9e95-4947-843e-8956dfb6a68e)
+IMAGE OF ALL RESULTS OF ONE SAMPLE
 
-**Figure 4.** Quality check results
+**Figure 4.** Quality check results.
 
-Across the quality reports of different reads both from serum and brain heart infusion broth, there is little difference between the pre- and post-trimming quality metrics, including the per-base sequence quality and adapter content. While there is a small decrease in the total number of sequences, likely due to the removal of a few low-quality or short reads, the overall consistency in quality profiles indicates that additional trimming may not be necessary for these datasets, as they likely were already preprocessed.
-, the RNA-seq Illumina data showed worse results in per tile sequence quality, per base sequence content, per sequence GC content, sequence lenght distribution, sequence duplication levels and overrepresented sequences, but these statistics did not improve even after processing with Trimmomatic. However, other basic statistics as adapter content and per base sequence quality were not worrying, and no sequences were flagged as poor quality, so the data was acceptable to use in further downstream analyses.
- In the case of fails, these were reported in sequence duplications levels and in the overrepresented sequences. The first ones could have been produced because of redundacy of fragments due too much amplification during PCR, or due to highly expressed genes producing many more reads than others less expressed. This problem would lead to an overrepresentation of those sequences during variant caling analyses and a skew in expression levels, which then would need a normalization step in order to infer about distribution of the counts per gene and differential expression analyses. The fail in overrepresented sequences could be generated by contaminants or by some transcripts being more abundant than expected because of them being highly expressed, as explained before. Similar to the previous problem, this fail could skew expression or abundance estimates, while also possibly causing misalignments due to the overrepresentation of some sequences.
+
+This data showed slightly worrying results in per tile sequence quality, per base sequence content, per sequence GC content, sequence lenght distribution, sequence duplication levels and overrepresented sequences, but these statistics did not improve even after processing with Trimmomatic.
+Some of these quality checks returned fails, particularly in sequence duplication levels and overrepresented sequences. The sequence duplication issues likely resulted from PCR amplification bias or highly expressed genes generating more reads than others, which could lead to skewed representation in variant calling analyses and affect expression level comparisons, requiring normalization for accurate differential expression analysis. The overrepresented sequences may indicate contamination or, again, highly abundant transcripts. Both of these issues could cause problems in expression and abundance estimates, and also in the alignments due to the overrepresentation of some sequences. However, other quality metrics like adapter content and per-base sequence quality showed no problems, and no sequences were flagged as poor quality.
+Furthermore, across the quality reports of different reads both from serum and brain heart infusion broth, there is little difference between the pre- and post-trimming quality metrics, so while there is a small decrease in the total number of sequences, likely due to the removal of a few low-quality or short reads, the overall consistency in quality profiles indicates that additional trimming may not be necessary for these datasets, as they likely were already preprocessed.
 
 ### Mapping, sorting and indexing of reads
 
-To infer about how _E. faecium_ expresses different transcripts between a rich medium (BHI) to human serum, a differential expression analysis was performed using DESeq2. In order to achieve this, RNA-seq reads from both these mediums were mapped against the indexed annotated reference genome using the BWA software, which then were sorted and indexed using SAMtools. Raw gene‐level counts were obtained with HTSeq‐count against the Prokka‐annotated Canu assembly, which tabulated the number of sequencing reads mapping to each annotated feature. 
+Differential expression analysis is used to identify genes that show statistically significant differences in transcripts levels between experimental conditions, like in this project, where it was employed to understand how _Enterococcus faecium_ alters its transcriptional profile when grown in a nutrient-rich brain heart infusion broth medium (BHI) compared to human serum, which is a more physiologically relevant environment. This type of analysis could potentially reveal genes that can be involved in adaptation, virulence, or stress response, and help to characterise genetic pathways essential for survival or pathogenicity in specific host conditions.
+Firstly, the RNA-seq reads from both conditions were mapped against the annotated Canu genome using BWA, followed by sorting and indexing with SAMtools to prepare the files for read counting. For quantifying gene expression, the software HTSeq-count v2.0.2 was used to generate raw gene-level count, tabulating the number of sequencing reads mapping to each annotated feature.
 
-Mapping statistics for the three serum RNA-Seq replicates showed high alignment rates, with 98.25–98.35% of total reads successfully mapping back to the assembled E. faecium genome. Additionally, over 96% of reads were properly paired, indicating high-quality library preparation and a well-assembled reference genome. The low number of singleton and discordant mappings further supports the assembly's structural accuracy. Minimal variation between replicates suggests consistent sequencing quality and reproducibility, providing a solid foundation for downstream differential expression analysis and genome-wide interpretation of transcriptional responses in serum.
+Mapping statistics for the three serum RNA-Seq replicates showed high alignment rates and low level of variation, with 98.25–98.35% of total reads successfully mapping back to the assembled _E. faecium_ genome, while over 96% of reads were properly paired. The BH samples also exhibited highly consistent and elevated mapping rates, with 98.59–98.65% of reads aligning back to the assembled _E. faecium_ genome, and over 96.7% properly paired in all replicates. Therefore, both conditions produced high-quality data and the read alignment and counting was succesful. 
 
-The BH samples exhibited highly consistent and elevated mapping rates, with 98.59–98.65% of reads aligning back to the assembled E. faecium genome, and over 96.7% properly paired in all replicates. These values are marginally higher than those observed for the Serum condition, which ranged from 98.25% to 98.35% mapped and 96.07–96.39% properly paired. While both conditions reflect a high degree of read recovery and minimal technical noise, the slight increase in BH mapping may reflect differences in transcriptional activity, complexity, or rRNA content between rich medium and serum-grown cells. Additionally, the reduced variance across the BH samples suggests that growth in rich medium results in more stable and uniform expression profiles, whereas serum exposure may introduce more transcriptional diversity or stress-related responses that slightly affect mapping behavior. Nonetheless, both conditions yield high-quality data, reinforcing the robustness of the genome assembly and read alignment strategy.
-
-**Table 3.** Smth
+**Table 3.** Read mapping statistics across two different conditions (Serum and BH).
 
 | Sample | Condition | Total reads | Mapped reads | Percentage mapped |
 | ------ | --------- | ----------- | ------------ | ----------------- |
@@ -138,9 +138,10 @@ The BH samples exhibited highly consistent and elevated mapping rates, with 98.5
 | ERR1797973 | BH | 27,418,670 | 27,048,916 | 98.65% |
 | ERR1797974 | BH | 24,849,674 | 24,510,716 | 98.64% |
 
-The coverage results across all BH and Serum samples show consistently high genome coverage, especially for the main chromosomal contig (tig00000001), which maintains ~96–97% coverage and average depths ranging from ~708x to ~938x. Most plasmid-like contigs (e.g., tig00000002, tig00000005) also show strong and consistent coverage across replicates, with high mean depths and >95% base coverage. However, smaller contigs such as tig00000004, tig00000006, and tig00000009 show lower coverage, both in percentage and depth, and tend to fluctuate more between samples.
+Moreover, the coverage results across all BH and Serum samples show consistent values with no big differences between replicates, especially for the main chromosomal contig, which is the longest one, that maintains ~96–97% coverage and average depths ranging from ~708x to ~938x. Most plasmid-like contigs (e.g., tig00000002, tig00000005) also show strong and consistent coverage across replicates, with high mean depths and >95% base coverage. However, smaller contigs such as tig00000004, tig00000006, and tig00000009 show lower coverage, both in percentage and depth, and tend to fluctuate more between samples.
 
-**Table 4.** 
+
+**Table 4.** Genome and plasmid coverage statistics across samples.
 
 | Sample        | Mapped Reads  | Chr Coverage (%) | Chr Mean Depth | Plasmid5 Coverage (%) | Plasmid5 Mean Depth |
 |---------------|----------------|------------------|----------------|------------------------|----------------------|

@@ -29,9 +29,13 @@ In order to pre-process the reads of interest, the software Trimmomatic v0.32 wa
 
 The FastQC reports were obtained for the raw reads and for the processed reads from Trimmomatic. All the reads showed a great consistency in all metrics, so a single explanation for all samples will be given. The per base sequence quality for the forward and the reverse reads, which indicates that the aggregated quality score statistics for all reads are good. All plots from the per tile sequence quality section showed only cold colours, indicating that quality is above the average for that base in the run. The per sequence quality score analysis shows that the average quality of the reads is above Q30, which indicates that the data has a good quality. The per base sequence content plots show that the proportions of all bases remain stable accross the read, with T and A having similar percentages, and C and G having similar percentages too. The GC content distribution show that the obtained GC count per read matches the theoretical distribution, with a peak at around 38%, meaning that there are no bias and that the reads are similar to what would be ideally expected. The per base N content plot shows zero percentage of bases without base call, which means that there is no ambiguity in the read sequences. The sequence lenght plot shows a very tight distribution of sequence lengths centered around 90 bp, indicating uniform read length across the dataset. The sequence duplication levels plots show that the majority of sequences appear only once and almost no duplications have been discovered, with around 80-85% of sequences possibly remaining after deduplication. No overrepresented sequences were detected and also no adapter content. Overall, all report sections show satisfactory results that do not raise any problem or worry.
 
-FIGURE 1 RAW READS
+The resulting reports are included in these links:
 
-FIGURE 2 TRIMMED READS
+[Raw forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/genomics_data/raw_reads/E745-1.L500_SZAXPI015146-56_1_clean_fastqc.html.gz) |
+[Raw reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/genomics_data/raw_reads/E745-1.L500_SZAXPI015146-56_2_clean_fastqc.html) |
+[Trimmed forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/genomics_data/trimmed_reads/forward_paired_fastqc.html) |
+[Trimmed reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/genomics_data/trimmed_reads/reverse_paired_fastqc.html)
+
 
 After analyzing the results, no significant differences were observed in terms of quality scores or metrics between the raw and trimmed reads, and additionally, there was no detectable adapter contamination, as confirmed by the FastQC report shown in Figure 1 and Figure 2. These results indicate that the Illumina raw reads had already undergone pre-processing, and therefore did not require further trimming or adapter removal for downstream analyses. 
 

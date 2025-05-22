@@ -37,7 +37,7 @@ The resulting reports are included in these links:
 [Trimmed reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/genomics_data/trimmed_reads/reverse_paired_fastqc.html)
 
 
-After analyzing the results, no significant differences were observed in terms of quality scores or metrics between the raw and trimmed reads, and additionally, there was no detectable adapter contamination, as confirmed by the FastQC report shown in Figure 1 and Figure 2. These results indicate that the Illumina raw reads had already undergone pre-processing, and therefore did not require further trimming or adapter removal for downstream analyses. 
+After analyzing the results, no significant differences were observed in terms of quality scores or metrics between the raw and trimmed reads, and additionally, there was no detectable adapter contamination, as confirmed by the FastQC report shown above. These results indicate that the Illumina raw reads had already undergone pre-processing, and therefore did not require further trimming or adapter removal for downstream analyses. 
 
 ### PacBio and hybrid assembly
 
@@ -67,7 +67,7 @@ The N50 value, a metric used to assess assembly contiguity, was much longer for 
 
 ![annotation_artemis](https://github.com/user-attachments/assets/58402b23-1386-4488-a61e-89de8f41caf7)
 
-**Figure 3.** Artemis view of the Prokka‐annotated Canu assembly of _Enterococcus faecium_ E745.
+**Figure 1.** Artemis view of the Prokka‐annotated Canu assembly of _Enterococcus faecium_ E745.
 
 The Canu assembly, which consisted of 9 contigs and a total of 3.14 Mbp, was annotated using Prokka v1.45-5b58020, a prokaryotic genome annotation tool that integrates several programs such as Prodigal, RNAmmer, and Aragorn; to predict and annotate features like coding sequences (CDSs), ribosomal RNAs (rRNAs), transfer RNAs (tRNAs), and other genomic elements. This analysis with Prokka resulted in 3118 coding sequences, 18 rRNAs, 70 tRNAs, and a single tmRNA annotated across the nine contigs, which match well with those expected from the genome of _Enterococcus faecium_.
 
@@ -75,7 +75,7 @@ Furthermore, the annotated genome was visualized using Artemis, which is a tool 
 
 ![mummer](https://github.com/user-attachments/assets/0e34beb5-7040-4af7-a02e-3261c6d61808)
 
-**Figure 4.** Whole‐genome alignment of _E. faecium_ strain E745 (Canu-assembled PacBio contigs) against the strain SRR24 (GCF_009734005.1), visualized by MUMmerplot. Forward matches are shown in blue and inverted matches in red. 
+**Figure 2.** Whole‐genome alignment of _E. faecium_ strain E745 (Canu-assembled PacBio contigs) against the strain SRR24 (GCF_009734005.1), visualized by MUMmerplot. Forward matches are shown in blue and inverted matches in red. 
 
 The synteny between our PacBio long‐read assembly of _E. faecium_ and the publicly available genome of strain SRR24 (NCBI accession) was analysed using MUMmerplot v4.0.0rc1, which is a visualization tool part of the MUMmer alignment tool. This softwares identifies maximal unique matches or MUMs between sequences and extends them to identify longer alignment blocks, which are then used by MUMmerplot to generate a dot plot that helps to visualize conserved syntenic regions, sequence rearrangements, and structural variations between genomes.
 
@@ -101,12 +101,12 @@ In order to further infer about the nature and location of these SNPs through th
 The produced table was then used to characterize SNPs by type and distribution, with bar plots to identify the most frequent nucleotide substitutions and dot plots to assess their spatial distribution along the genome to try to find possible hotspots of variation or regions under selective pressure.
 
 ![Rplot](https://github.com/user-attachments/assets/98227f9b-c080-4987-8a59-9c081481c9d0)
-**Figure 5.** Distribution of SNP types by transition/transversion classification.
+**Figure 3.** Distribution of SNP types by transition/transversion classification.
 
 The extra SNP analysis revealed that the type of variation that appeared more frequently were transitions compared to transversions, which is the most common case due to the biochemical properties of DNA replication and repair, since the latter type are are more deleterious to secondary structures than transitions. Therefore, this results aligns with what was expected and showcases the high quality of the obtained SNP results.
 
 ![snp_position_distrubution](https://github.com/user-attachments/assets/d592150a-83c0-4611-8bca-65f81cbff47f)
-**Figure 6.** Genomic distribution of SNPs across the _Enterococcus faecium_ chromosome.
+**Figure 4.** Genomic distribution of SNPs across the _Enterococcus faecium_ chromosome.
 
 The absence of clear clustering in the plot shows that mutations are distributed relatively uniformly accross the genome, rather than being concentrated in specific genomic regions which can suggest selective sweeps or horizontally acquired regions. However, a more detailed analysis correlating the variant positions with annotated genomic features would be necessary to determine whether certain functional elements such as virulence or antibiotic resistance genes have higher mutation rates.
 
@@ -114,10 +114,35 @@ The absence of clear clustering in the plot shows that mutations are distributed
 ### RNA reads quality check and pre-processing
 
 The methodology and softwares used for the quality check and processing of the reads, for both the brain heart infusion broth and the serum samples, is identical to the one used for the genomic reads. Trimmomatic was used to trim Illumina sequencing adapters and deleting low quality and short reads, while FastQC was used to analyse the quality of those reads before and after the filtering. 
+The produced reports are included in these links:
 
-IMAGE OF ALL RESULTS OF ONE SAMPLE
+| [BH raw ERR1797972 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/raw/trim_paired_ERR1797972_pass_1_fastqc.html) |
+[BH raw  ERR1797972 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/raw/trim_paired_ERR1797972_pass_2_fastqc.html) |
+[BH raw  ERR1797973 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/raw/trim_paired_ERR1797973_pass_1_fastqc.html) |
+[BH raw  ERR1797973 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/raw/trim_paired_ERR1797973_pass_2_fastqc.html) |
+[BH raw ERR1797974 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/raw/trim_paired_ERR1797974_pass_1_fastqc.html) |
+[BH raw  ERR1797974 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/raw/trim_paired_ERR1797974_pass_2_fastqc.html) |
 
-**Figure 4.** Quality check results.
+| [BH trimmed ERR1797972 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/trimmed/ERR1797972_forward_paired_fastqc.html) |
+[BH trimmed ERR1797972 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/trimmed/ERR1797972_reverse_paired_fastqc.html) |
+[BH trimmed ERR1797973 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/trimmed/ERR1797973_forward_paired_fastqc.html) |
+[BH trimmed ERR1797973 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/trimmed/ERR1797973_reverse_paired_fastqc.html) |
+[BH trimmed ERR1797974 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/trimmed/ERR1797974_forward_paired_fastqc.html) |
+[BH trimmed ERR1797974 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/BH/trimmed/ERR1797974_reverse_paired_fastqc.html) |
+
+| [Serum raw ERR1797969 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/raw/trim_paired_ERR1797969_pass_1_fastqc.html) |
+[Serum raw ERR1797969 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/raw/trim_paired_ERR1797969_pass_2_fastqc.html) |
+[Serum raw ERR1797970 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/raw/trim_paired_ERR1797970_pass_1_fastqc.html) |
+[Serum raw ERR1797970 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/raw/trim_paired_ERR1797970_pass_2_fastqc.html) |
+[Serum raw ERR1797971 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/raw/trim_paired_ERR1797971_pass_1_fastqc.html) |
+[Serum raw ERR1797971 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/raw/trim_paired_ERR1797971_pass_2_fastqc.html) |
+
+| [Serum trimmed ERR1797969 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/trimmed/ERR1797969_forward_paired_fastqc.html) |
+[Serum trimmed ERR1797969 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/trimmed/ERR1797969_reverse_paired_fastqc.html) |
+[Serum trimmed ERR1797970 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/trimmed/ERR1797970_forward_paired_fastqc.html) |
+[Serum trimmed ERR1797970 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/trimmed/ERR1797970_reverse_paired_fastqc.html) |
+[Serum trimmed ERR1797971 forward](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/trimmed/ERR1797971_forward_paired_fastqc.html) |
+[Serum trimmed ERR1797971 reverse](https://html-preview.github.io/?url=https://github.com/mariagadeam/GenomeAnalysis/blob/main/images/transcriptomic_data/Serum/trimmed/ERR1797971_reverse_paired_fastqc.html) |
 
 
 This data showed slightly worrying results in per tile sequence quality, per base sequence content, per sequence GC content, sequence lenght distribution, sequence duplication levels and overrepresented sequences, but these statistics did not improve even after processing with Trimmomatic.

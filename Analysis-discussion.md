@@ -93,7 +93,7 @@ This analysis revealed 263 total variants, with 37 SNPs (single nucleotide polym
 | Indels | 226 |
 
 
-In order to further infer about the nature and location of these SNPs through the genome, extra analyses were carried out including extra Illumina data from a similar study by McGann et al.(2016) to strengthen the significance of the obtained results. For this, all new reads were aligned to the indexed assembled genome and the snp calling steps were carried out the same way it was described above, while also using the Picard v3.1.1 tool to generate a dictionary of the genome assembly which lists each contig name and its length, along with a unique MD5 checksum for reference validation. Then, the information about the variants was collected and produced a table with it using the Genome Analysis Toolkit (GATK) v4.3.0.0, which extracts key information such as chromosome location, position, reference and alternate alleles.
+In order to further infer about the nature and location of these SNPs through the genome, extra analyses were carried out including extra Illumina data from a similar study by [McGann _et al_.(2016)](https://www.sciencedirect.com/science/article/pii/S0732889316300992?via%3Dihub) to strengthen the significance of the obtained results. For this, all new reads were aligned to the indexed assembled genome and the snp calling steps were carried out the same way it was described above, while also using the Picard v3.1.1 tool to generate a dictionary of the genome assembly which lists each contig name and its length, along with a unique MD5 checksum for reference validation. Then, the information about the variants was collected and produced a table with it using the Genome Analysis Toolkit (GATK) v4.3.0.0, which extracts key information such as chromosome location, position, reference and alternate alleles.
 The produced table was then used to characterize SNPs by type and distribution, with bar plots to identify the most frequent nucleotide substitutions and dot plots to assess their spatial distribution along the genome to try to find possible hotspots of variation or regions under selective pressure.
 
 ![Rplot](https://github.com/user-attachments/assets/98227f9b-c080-4987-8a59-9c081481c9d0)
@@ -165,7 +165,7 @@ Meanwhile, the set of downregulated genes in the obtained table does not overlap
 However, despite these differences both analaysis result in a main biological adaptation of _Enterococcus faecium_ in serum, which is _de novo_ purine synthesis by upregulation of the corresponding genes, and that therefore, this is an essential metabolic pathways for bloodstream survival and a potential target for anti-infective development.
 
 
-**Table 2.** Top differentially expressed genes between BH and Serum conditions, where all genes meet significance thresholds (padj < 0.05) with low adjusted p-values.
+**Table 5.** Top differentially expressed genes between BH and Serum conditions, where all genes meet significance thresholds (padj < 0.05) with low adjusted p-values.
 
 | Gene ID       | Gene Name | Regulation     | baseMean | log2FoldChange | lfcSE    | stat     | pvalue        | padj         |
 |---------------|-----------|----------------|----------|----------------|----------|----------|---------------|--------------|

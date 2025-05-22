@@ -156,19 +156,27 @@ Moreover, while the chromosomal contig (contig 1) shows a consistent high read c
 
 The resulting read count matrices were imported into a DESeq2, which is tool designed for differential gene expression analysis, used in this study to compare the transcriptomic profiles of the bacteria between the two conditions. The process inlcuded setting the experimental condition (“BH” vs. “Serum”) as the design condition, and normalizing for differences in library size and sequencing depth, estimating the dispersion across replicates, and then testing each gene to identify if they have statistically significant changes in expression between both conditions. The result shows a list of genes ranked by their fold‐change and an adjusted p‐value for multiple testing, where the genes that are significantly upregulated or downregulated in response to serum exposure can be found; which was visualized using a volcano plot (Figure 5).
 
-![Diff_expression](https://github.com/user-attachments/assets/5611bfa6-12b8-4a6b-8d35-45b8812229f3)
+![True_volcano_plot](https://github.com/user-attachments/assets/c203a2de-73d2-46b3-949a-0033492b50bb)
+
 **Figure 5.** Volcano plot showing log₂ fold changes versus statistical significance (-log₁₀ p-values) for all detected transcripts. Dashed lines indicate significance thresholds (p<0.05, |log₂FC|>1).
 
 The identified upregulated genes in serum, which show a large magnitude changes (|Log₂FC| ≥ 1) and strong statistical support (adjusted p-value < 0.05), match with those mentioned in the reference article by Zhang _et al_ (2017), and which are involved in nucleotide biosynthesis and carbohydrate uptake like purS, purQ, purC, purL, purF and purM. Therefore, we can assume that these genes upregulated in serum are metabolic pathways essential for bloodstream survival and potential targets for anti-infective development.
 
 
 **Table 2.** Top differentially expressed genes between BH and Serum conditions, where all genes meet significance thresholds (padj < 0.05) with extremely low adjusted p-values (range: 10⁻²⁹⁵ to 10⁻⁷³).
+CHANGE THIS TABLE
 
-| ID | Gene Name | log2FoldChange | lfcSE | stat | pvalue | padj |
-| --- | -------- | -------------- | ----- | ---- | ------ | ---- |
-| PACBIO_00588 | purS | 3588.63 | -9.39486 | 0.255370 | -36.7892 |2.75093e-296 | 4.77993e-295 |
-| PACBIO_00587 | purQ | 15399.58 | -9.14062 | 0.502147 | -18.2031 | 4.87933e-74 | 2.45272e-73 |
-| PACBIO_00589 | purC | 18405.36 | -9.01151 | 0.389743 | -23.1216 | 2.80499e-118 | 1.97929e-117 |
-| PACBIO_00586 | purL | 54683.63 | -8.91346 | 0.442432 | -20.1465 | 2.88865e-90 | 1.63527e-89 |
-| PACBIO_00585 | purF | 24681.93 | -8.77739 | 0.330169 | -26.5846 | 1.02365e-155 | 8.81692e-155 |
-| PACBIO_00584 | purM | 22610.64 | -8.40928 | 0.244810 | -34.3503 | 1.39434e-258 | 2.06472e-257 |
+| Gene ID       | Gene Name | Regulation     | baseMean | log2FoldChange | lfcSE    | stat     | pvalue        | padj         |
+|---------------|-----------|----------------|----------|----------------|----------|----------|---------------|--------------|
+| PACBIO_01857  |           | Downregulated  | 829.40   | -6.07380       | 0.1970   | -30.8385 | 7.99e-209     | 9.42e-208    |
+| PACBIO_00193  |           | Downregulated  | 8795.21  | -6.04678       | 0.1050   | -57.6011 | 0.00e+00      | 0.00e+00     |
+| PACBIO_00839  |           | Downregulated  | 11823.18 | -5.71913       | 0.0883   | -64.7997 | 0.00e+00      | 0.00e+00     |
+| PACBIO_00838  |           | Downregulated  | 16593.02 | -5.65517       | 0.0771   | -73.3711 | 0.00e+00      | 0.00e+00     |
+| PACBIO_00194  |           | Downregulated  | 8165.79  | -5.51612       | 0.0715   | -77.1734 | 0.00e+00      | 0.00e+00     |
+| PACBIO_00837  |           | Downregulated  | 17882.44 | -5.50954       | 0.0699   | -78.7861 | 0.00e+00      | 0.00e+00     |
+| PACBIO_00588  |  purS  | Upregulated    | 3588.63  | 9.39486        | 0.2554   | 36.7892  | 2.75e-296     | 4.78e-295    |
+| PACBIO_00587  |  purQ  | Upregulated    | 15399.58 | 9.14062        | 0.5021   | 18.2031  | 4.88e-74      | 2.45e-73     |
+| PACBIO_00589  |  purC  | Upregulated    | 18405.36 | 9.01151        | 0.3897   | 23.1216  | 2.80e-118     | 1.98e-117    |
+| PACBIO_00586  |  purL  | Upregulated    | 54683.63 | 8.91346        | 0.4424   | 20.1465  | 2.89e-90      | 1.64e-89     |
+| PACBIO_00585  |  purF  | Upregulated    | 24681.93 | 8.77739        | 0.3302   | 26.5846  | 1.02e-155     | 8.82e-155    |
+| PACBIO_00584  |  purM  | Upregulated    | 22610.64 | 8.40928        | 0.2448   | 34.3503  | 1.39e-258     | 2.06e-257    |
